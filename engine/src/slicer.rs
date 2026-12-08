@@ -96,7 +96,7 @@ impl Book {
     fn filter_targets(&mut self, sl: &Slicer, label: &str, hidden: HashSet<String>) -> Result<(), String> {
         let targets = self.slicer_targets(sl);
         if targets.is_empty() {
-            return Err("The slicer's PivotTable isn't in the workbook.".into());
+            return Err("The slicer's Pivot Table isn't in the workbook.".into());
         }
         for (pi, f) in targets {
             let h = hidden.clone();
@@ -128,7 +128,7 @@ impl Book {
     /// A click on a slicer item: only that one (or, adding, it toggled).
     pub fn slicer_choose(&mut self, s: usize, i: usize, item: usize, add: bool) -> Result<(), String> {
         let sl = self.slicer(s, i).cloned().ok_or("No such slicer.")?;
-        let (pi, f) = self.slicer_target(&sl).ok_or("The slicer's PivotTable isn't in the workbook.")?;
+        let (pi, f) = self.slicer_target(&sl).ok_or("The slicer's Pivot Table isn't in the workbook.")?;
         let items = self.slicer_items(s, i);
         let Some((text, on)) = items.get(item).cloned() else { return Ok(()) };
         let all: Vec<String> = items.iter().map(|x| x.0.clone()).collect();
@@ -155,7 +155,7 @@ impl Book {
     /// Clear Filter: everything shown again.
     pub fn slicer_clear(&mut self, s: usize, i: usize) -> Result<(), String> {
         let sl = self.slicer(s, i).cloned().ok_or("No such slicer.")?;
-        let (pi, f) = self.slicer_target(&sl).ok_or("The slicer's PivotTable isn't in the workbook.")?;
+        let (pi, f) = self.slicer_target(&sl).ok_or("The slicer's Pivot Table isn't in the workbook.")?;
         if sl.timeline {
             self.set_slicer_object(s, i, "Clear Filter", |x| x.span = None)?;
         }
@@ -182,7 +182,7 @@ impl Book {
 
     /// Insert Slicer / Insert Timeline for a pivot's field, beside the pivot.
     pub fn insert_slicer(&mut self, pi: usize, f: usize, timeline: bool) -> Result<usize, String> {
-        let p = self.pivots.get(pi).ok_or("No such PivotTable.")?.clone();
+        let p = self.pivots.get(pi).ok_or("No such Pivot Table.")?.clone();
         let field = p.fields.get(f).ok_or("No such field.")?.name.clone();
         let s = p.sheet;
         if timeline && self.timeline_dates(pi, f).is_empty() {
@@ -323,7 +323,7 @@ impl Book {
 
     pub fn timeline_apply(&mut self, s: usize, i: usize, span: Option<(f64, f64)>, label: &str) -> Result<(), String> {
         let sl = self.slicer(s, i).cloned().ok_or("No such timeline.")?;
-        let (pi, f) = self.slicer_target(&sl).ok_or("The timeline's PivotTable isn't in the workbook.")?;
+        let (pi, f) = self.slicer_target(&sl).ok_or("The timeline's Pivot Table isn't in the workbook.")?;
         let p = self.pivots[pi].clone();
         let src = self.pivot_source(&p).ok_or("No source data.")?;
         let mut hidden = HashSet::new();

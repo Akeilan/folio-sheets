@@ -14,7 +14,7 @@ if [ -z "${INSTALLED_ONLY:-}" ]; then
   bash $R/engine/build.sh 2>&1 | grep -E "test result|^error|engine:" | tail -3
   bash $R/engine/sync_app.sh >/dev/null 2>&1
   echo "== engine (Rust)"
-  chroot /srv/jammy bash -c "cd /tmp/fs/engine && cargo test -q --no-default-features --lib 2>&1 | grep -E 'test result|^error|FAILED'"
+  chroot /srv/jammy bash -c ". /root/cargoenv.sh; cd /src/fse && cargo test -q --no-default-features --lib 2>&1 | grep -E 'test result|^error|FAILED'"
   echo "== audits and the walk (source)"
   chroot /srv/jammy bash -c "cd /tmp/fs && DISPLAY=:$XD bash tests/run_all.sh 2>&1 | grep -vE 'dbind|^$'"
 fi

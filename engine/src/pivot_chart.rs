@@ -10,10 +10,10 @@ use std::rc::Rc;
 impl Book {
     /// The series a PivotChart of pivot `pi` plots.
     pub fn pivot_chart_series(&self, pi: usize) -> Result<Vec<SeriesSpec>, String> {
-        let p = self.pivots.get(pi).ok_or("No such PivotTable.")?;
-        let t = p.table_rect().ok_or("The PivotTable is empty.")?;
+        let p = self.pivots.get(pi).ok_or("No such Pivot Table.")?;
+        let t = p.table_rect().ok_or("The Pivot Table is empty.")?;
         if p.values.is_empty() {
-            return Err("Add a field to the Values area of the PivotTable first; a PivotChart plots its values.".into());
+            return Err("Add a field to the Values area of the Pivot Table first; a Pivot Chart plots its values.".into());
         }
         let role = |r: u32, c: u32| p.roles.get(&(r, c)).copied();
         let mut first_data: Option<(u32, u32)> = None;
@@ -24,7 +24,7 @@ impl Book {
                 }
             }
         }
-        let (r0, c0) = first_data.ok_or("The PivotTable has no values to plot.")?;
+        let (r0, c0) = first_data.ok_or("The Pivot Table has no values to plot.")?;
         let label_col = if c0 > t.c1 { c0 - 1 } else { t.c1 };
         let grand_row = |r: u32| (t.c1..=t.c2).any(|c| matches!(role(r, c), Some(Role::GrandLabel) | Some(Role::GrandRow)));
         let mut r1 = r0;

@@ -2490,7 +2490,7 @@ impl PyBook {
         self.b.pivots.len()
     }
     fn pivot<'py>(&self, py: Python<'py>, i: usize) -> PyResult<Bound<'py, PyDict>> {
-        let p = self.b.pivots.get(i).ok_or_else(|| PyIndexError::new_err("no such PivotTable"))?;
+        let p = self.b.pivots.get(i).ok_or_else(|| PyIndexError::new_err("no such Pivot Table"))?;
         pivot_dict(py, p)
     }
     fn pivot_at(&self, s: usize, r: u32, c: u32) -> Option<usize> {
@@ -2536,12 +2536,12 @@ impl PyBook {
         self.sheet(dest_sheet)?;
         self.b.create_pivot(src_sheet, Rect::new(src.0, src.1, src.2, src.3), dest_sheet, at).map_err(verr)
     }
-    #[pyo3(signature = (i, d, label="PivotTable"))]
+    #[pyo3(signature = (i, d, label="Pivot Table"))]
     fn set_pivot(&mut self, i: usize, d: &Bound<'_, PyDict>, label: &str) -> PyResult<()> {
-        let mut p = self.b.pivots.get(i).cloned().ok_or_else(|| PyIndexError::new_err("no such PivotTable"))?;
+        let mut p = self.b.pivots.get(i).cloned().ok_or_else(|| PyIndexError::new_err("no such Pivot Table"))?;
         dict_into_pivot(d, &mut p)?;
         if p.name != self.b.pivots[i].name && self.b.pivots.iter().enumerate().any(|(k, q)| k != i && q.name.eq_ignore_ascii_case(&p.name)) {
-            return Err(verr("A PivotTable with that name already exists.".into()));
+            return Err(verr("A Pivot Table with that name already exists.".into()));
         }
         self.b.edit_pivot(i, label, move |q| *q = p).map_err(verr)
     }

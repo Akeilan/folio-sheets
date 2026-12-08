@@ -260,7 +260,7 @@ k = kinds.index("slicer")
 check("with the slicer's choice and settings", [on for _t, on in again.slicer_items(PS, k)] == [False, False, True]
       and again.slicer_info(PS, k)["caption"] == "Where" and again.slicer_info(PS, k)["columns"] == 2
       and len(again.slicer_info(PS, k)["pivots"]) == 2, (again.slicer_items(PS, k), again.slicer_info(PS, k)))
-check("the Pivot Chart still plots its Pivot Table", again.chart_pivot(PS, kinds.index("chart")) == "PivotTable1")
+check("the Pivot Chart still plots its Pivot Table", again.chart_pivot(PS, kinds.index("chart")) == "Pivot Table 1")
 
 print("ERRORS IN CALLBACKS: %d" % len(ERRORS))
 for e in ERRORS[:5]:

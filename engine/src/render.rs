@@ -1655,7 +1655,7 @@ impl Book {
             cairo_move_to(cr, x0 + 8.0, top);
             pango_cairo_show_layout(cr, pen.layout);
             let f2 = FontSpec { bold: false, size: 9.0, ..f };
-            pen.set("To build a report, choose fields from the PivotTable Field List", &f2, p.zoom, Some(w));
+            pen.set("To build a report, choose fields from the Pivot Table Field List", &f2, p.zoom, Some(w));
             cairo_move_to(cr, x0 + 8.0, top + h1 + 8.0 * p.zoom);
             pango_cairo_show_layout(cr, pen.layout);
         }

@@ -9,7 +9,7 @@ use crate::value::Value;
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::rc::Rc;
 
-pub const PIVOT_CHANGE: &str = "We can't make this change for the selected cells because it will affect a PivotTable. Use the field list to change the report. If you are trying to insert or delete cells, move the PivotTable and try again.";
+pub const PIVOT_CHANGE: &str = "We can't make this change for the selected cells because it will affect a Pivot Table. Use the field list to change the report. If you are trying to insert or delete cells, move the Pivot Table and try again.";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Agg {
@@ -872,7 +872,7 @@ impl Book {
 
     /// Lay a pivot out: its old cells cleared, its new ones written (part of the open undo step).
     fn place_pivot(&mut self, mut p: Pivot, me: Option<usize>) -> Result<Pivot, String> {
-        let src = self.pivot_source(&p).ok_or("The PivotTable's source data is gone.")?;
+        let src = self.pivot_source(&p).ok_or("The Pivot Table's source data is gone.")?;
         if src.headers.len() != p.fields.len() {
             // the source grew or shrank: fields by name
             let mut nf: Vec<PField> = src.headers.iter().map(|h| p.fields.iter().find(|f| &f.name == h).cloned()
@@ -895,11 +895,11 @@ impl Book {
         // it mustn't run over another pivot or a table
         for (k, q) in self.pivots.iter().enumerate() {
             if q.sheet == s && Some(k) != me && q.out.map(|o| o.intersects(&rect)).unwrap_or(false) {
-                return Err("A PivotTable report cannot overlap another PivotTable report.".into());
+                return Err("A Pivot Table report cannot overlap another Pivot Table report.".into());
             }
         }
         if self.sheets[s].tables.iter().any(|t| t.rect.intersects(&rect)) {
-            return Err("A PivotTable report cannot overlap a table.".into());
+            return Err("A Pivot Table report cannot overlap a table.".into());
         }
         // clear what it showed before
         if let Some(old) = p.out {
@@ -1031,18 +1031,18 @@ impl Book {
     /// Insert › PivotTable: an empty PivotTable over a range, at a cell.
     pub fn create_pivot(&mut self, src_sheet: usize, src: Rect, dest_sheet: usize, at: (u32, u32)) -> Result<usize, String> {
         if src.rows() < 2 {
-            return Err("The PivotTable field name is not valid. To create a PivotTable report, you must use data that is organized as a list with labeled columns.".into());
+            return Err("The Pivot Table field name is not valid. To create a Pivot Table report, you must use data that is organized as a list with labeled columns.".into());
         }
         for c in src.c1..=src.c2 {
             if self.value(src_sheet, src.r1, c).is_empty() {
-                return Err("The PivotTable field name is not valid. To create a PivotTable report, you must use data that is organized as a list with labeled columns. If you are changing the name of a PivotTable field, you must type a new name for the field.".into());
+                return Err("The Pivot Table field name is not valid. To create a Pivot Table report, you must use data that is organized as a list with labeled columns. If you are changing the name of a Pivot Table field, you must type a new name for the field.".into());
             }
         }
         let headers: Vec<String> = (src.c1..=src.c2).map(|c| crate::calc::to_text(&self.value(src_sheet, src.r1, c)).unwrap_or_default()).collect();
         let mut k = 1;
         let mut name;
         loop {
-            name = format!("PivotTable{}", k);
+            name = format!("Pivot Table {}", k);
             if !self.pivots.iter().any(|p| p.name.eq_ignore_ascii_case(&name)) {
                 break;
             }
@@ -1055,7 +1055,7 @@ impl Book {
             p.source_table = Some(t.name.clone());
         }
         p.cache_id = self.pivots.iter().map(|q| q.cache_id + 1).max().unwrap_or(1).max(1);
-        self.begin("PivotTable", dest_sheet);
+        self.begin("Pivot Table", dest_sheet);
         let p = match self.place_pivot(p, None) {
             Ok(p) => p,
             Err(e) => {
@@ -1072,9 +1072,9 @@ impl Book {
 
     /// Change a pivot (fields, layout, options) and lay it out again, as one undo step.
     pub fn edit_pivot(&mut self, i: usize, label: &str, f: impl FnOnce(&mut Pivot)) -> Result<(), String> {
-        let mut p = self.pivots.get(i).cloned().ok_or("No such PivotTable.")?;
+        let mut p = self.pivots.get(i).cloned().ok_or("No such Pivot Table.")?;
         if !p.refreshable {
-            return Err("This PivotTable can't be changed here: it uses features this version doesn't have.".into());
+            return Err("This Pivot Table can't be changed here: it uses features this version doesn't have.".into());
         }
         f(&mut p);
         // a field is in one area at a time
@@ -1162,24 +1162,24 @@ impl Book {
             if let Some(j) = p.values.iter().position(|d| d.name == cur) {
                 let t = text.trim().to_string();
                 if t.is_empty() {
-                    return Err("Cannot change this part of a PivotTable report.".into());
+                    return Err("Cannot change this part of a Pivot Table report.".into());
                 }
                 if p.values.iter().enumerate().any(|(k, d)| k != j && d.name.eq_ignore_ascii_case(&t)) || p.fields.iter().any(|f| f.name.eq_ignore_ascii_case(&t)) {
-                    return Err("PivotTable field name already exists.".into());
+                    return Err("Pivot Table field name already exists.".into());
                 }
                 return self.edit_pivot(i, "Rename", |p| p.values[j].name = t);
             }
         }
-        Err("Cannot change this part of a PivotTable report.".into())
+        Err("Cannot change this part of a Pivot Table report.".into())
     }
 
     /// Move PivotTable: to another place (and sheet).
     pub fn move_pivot(&mut self, i: usize, sheet: usize, at: (u32, u32)) -> Result<(), String> {
-        let p = self.pivots.get(i).cloned().ok_or("No such PivotTable.")?;
+        let p = self.pivots.get(i).cloned().ok_or("No such Pivot Table.")?;
         if !p.refreshable {
-            return Err("This PivotTable can't be changed here: it uses features this version doesn't have.".into());
+            return Err("This Pivot Table can't be changed here: it uses features this version doesn't have.".into());
         }
-        self.begin("Move PivotTable", sheet);
+        self.begin("Move Pivot Table", sheet);
         if let Some(o) = p.out {
             for (r, c) in self.sheets[p.sheet].positions_in(o) {
                 let st = self.sheets[p.sheet].get(r, c).map(|x| x.s).unwrap_or(0);
@@ -1236,8 +1236,8 @@ impl Book {
 
     /// Clear All / delete the PivotTable: its cells emptied.
     pub fn delete_pivot(&mut self, i: usize) -> Result<(), String> {
-        let p = self.pivots.get(i).cloned().ok_or("No such PivotTable.")?;
-        self.begin("Delete PivotTable", p.sheet);
+        let p = self.pivots.get(i).cloned().ok_or("No such Pivot Table.")?;
+        self.begin("Delete Pivot Table", p.sheet);
         if let Some(o) = p.out {
             for r in o.r1..=o.r2 {
                 for c in o.c1..=o.c2 {
@@ -1323,9 +1323,9 @@ impl Book {
     }
 
     pub fn pivot_details(&mut self, i: usize, r: u32, c: u32) -> Result<usize, String> {
-        let p = self.pivots.get(i).cloned().ok_or("No such PivotTable.")?;
-        let (rp, cp) = p.paths.get(&(r, c)).cloned().ok_or("Cannot change this part of a PivotTable report.")?;
-        let src = self.pivot_source(&p).ok_or("The PivotTable's source data is gone.")?;
+        let p = self.pivots.get(i).cloned().ok_or("No such Pivot Table.")?;
+        let (rp, cp) = p.paths.get(&(r, c)).cloned().ok_or("Cannot change this part of a Pivot Table report.")?;
+        let src = self.pivot_source(&p).ok_or("The Pivot Table's source data is gone.")?;
         let keep: Vec<&Vec<Value>> = src.records.iter().filter(|rec| {
             p.rows.iter().zip(rp.iter()).all(|(f, t)| rec.get(*f).map(|v| &item_text(self, v) == t).unwrap_or(false))
                 && p.cols.iter().zip(cp.iter()).all(|(f, t)| rec.get(*f).map(|v| &item_text(self, v) == t).unwrap_or(false))
