@@ -97,7 +97,7 @@ impl Shift {
     }
 }
 
-const SHIFT_OFF: &str = "To prevent possible loss of data, Folio Sheets can't shift nonblank cells off of the worksheet. Select another location, or delete data from the end of your worksheet.";
+const SHIFT_OFF: &str = "To prevent possible loss of data, Spreadsheet can't shift nonblank cells off of the worksheet. Select another location, or delete data from the end of your worksheet.";
 
 impl Book {
     pub fn insert_rows(&mut self, s: usize, at: u32, n: u32) -> Result<(), String> {

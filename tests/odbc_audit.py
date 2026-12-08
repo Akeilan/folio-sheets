@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): S4-01 Get Data from a database over ODBC — the
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): S4-01 Get Data from a database over ODBC — the
 # sources this computer is set up for, the tables of one, and loading a table as a query. Without
 # python3-pyodbc it checks the message that says how to install it instead.
 import os
@@ -41,8 +41,8 @@ def fake_run(d):
 Gtk.Dialog.run = fake_run
 Gtk.MessageDialog.run = fake_run
 
-from folio_sheets import datasources, getdata_ui  # noqa: E402
-from folio_sheets import commands as cmds  # noqa: E402
+from bpss_sheet import datasources, getdata_ui  # noqa: E402
+from bpss_sheet import commands as cmds  # noqa: E402
 
 b = win.book
 TMP = tempfile.mkdtemp(prefix="sheet-odbc-")
@@ -89,19 +89,19 @@ if HAVE and not drv:
     check("and reading one stops politely", out is None)
 elif HAVE:
     ini = os.path.join(TMP, "odbc.ini")
-    open(ini, "w").write("[folio_test]\nDescription=Folio test\nDriver=%s\nDatabase=%s\n"
+    open(ini, "w").write("[bpss_test]\nDescription=Spreadsheet test\nDriver=%s\nDatabase=%s\n"
                          % (drv[0], dbp))
     os.environ["ODBCINI"] = ini
     check("the SQLite ODBC driver is one of the drivers listed", bool(drv), datasources.odbc_drivers())
     names = [n for n, _d in datasources.odbc_sources()]
-    check("the source set up on this computer is listed", "folio_test" in names, names)
-    items = datasources.odbc_items("folio_test")
+    check("the source set up on this computer is listed", "bpss_test" in names, names)
+    items = datasources.odbc_items("bpss_test")
     check("its table and view are listed", [i[1] for i in items] == ["big", "sales"]
           and any("(view)" in i[0] for i in items), items)
-    res = datasources.read_odbc({"path": "folio_test", "item": "sales"})
+    res = datasources.read_odbc({"path": "bpss_test", "item": "sales"})
     check("a table reads with its headers and rows", res.headers == ["region", "units", "total"]
           and res.rows[2] == ["East", "41", "1430.25"], (res.headers, res.rows))
-    res2 = datasources.read_odbc({"path": "folio_test", "item": "select region from sales where units > 25".upper()})
+    res2 = datasources.read_odbc({"path": "bpss_test", "item": "select region from sales where units > 25".upper()})
     check("a SELECT reads too", [r[0] for r in res2.rows] == ["North", "East"], res2.rows)
     cs = "DRIVER={%s};DATABASE=%s" % (drv[0], dbp)
     res3 = datasources.read_odbc({"path": cs, "item": "sales"})
@@ -112,12 +112,12 @@ elif HAVE:
           "hunter2" not in kept and "UID=me" in kept, kept)
     res5 = datasources.read_odbc({"path": kept, "item": "sales"})
     check("and the source still reads in this session", len(res5.rows) == 3, res5.rows)
-    check("the chooser offers the source it found", getdata_ui.choose_odbc(win) == "folio_test")
-    out = getdata_ui.from_source(win, "odbc", "folio_test", item="sales", choice="load")
+    check("the chooser offers the source it found", getdata_ui.choose_odbc(win) == "bpss_test")
+    out = getdata_ui.from_source(win, "odbc", "bpss_test", item="sales", choice="load")
     pump(0.3)
     q = getdata_ui.find_query(b, "sales")
     check("From ODBC loads the table as a query", out and q and q["kind"] == "odbc"
-          and q["path"] == "folio_test" and b.display(out[0], 3, 0) == "East", (out, q))
+          and q["path"] == "bpss_test" and b.display(out[0], 3, 0) == "East", (out, q))
     res4 = getdata_ui.read_source(q, b)
     check("Refresh reads the source again", res4.rows[0][0] == "North", res4.rows[:1])
     try:

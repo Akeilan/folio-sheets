@@ -1,6 +1,6 @@
 exec(open("/tmp/b6/uiharn.py").read())
 import inspect
-from folio_sheets import commands
+from bpss_sheet import commands
 ANSWER[0] = Gtk.ResponseType.OK
 def fr(d):
     pump(0.01); n = getattr(d, "_walk_runs", 0); d._walk_runs = n + 1
@@ -28,6 +28,6 @@ for i, cmd in enumerate(cmds):
     pump(0.005); ran += 1
 info("commands run", ran); info("sheets", b.sheet_count); info("objects per sheet", [len(b.objects(s)) for s in range(b.sheet_count)])
 ok = win.save_to("/tmp/b6/walk.xlsx"); info("saved", ok)
-import folio_sheets_core as core
+import bpss_sheet_core as core
 bb = core.Book.open("/tmp/b6/walk.xlsx"); bb.save("/tmp/b6/walk2.xlsx"); info("reopened and saved again", bb.sheet_count)
 done()

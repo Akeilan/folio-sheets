@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): K3-08 — a diagram copied in Folio Cork pastes as an
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): K3-08 — a diagram copied in the diagram app (Cork) pastes as an
 # editable diagram; double-click opens it in Cork and each save there updates the picture.
 import os
 import shutil
@@ -34,13 +34,13 @@ win.dialogs.message = lambda t, *a, **k: MSG.append(t)
 g = win.grid
 b = win.book
 TMP = tempfile.mkdtemp()
-DATA = os.path.join(os.path.dirname(os.path.abspath(os.environ["FOLIO_TEST_SCRIPT"])), "data")
-from folio_sheets import clip_ui, corkembed, insert_extras  # noqa: E402
+DATA = os.path.join(os.path.dirname(os.path.abspath(os.environ["BPSS_TEST_SCRIPT"])), "data")
+from bpss_sheet import clip_ui, corkembed, insert_extras  # noqa: E402
 
 diag = open(os.path.join(DATA, "diagram.png"), "rb").read()
 cfg = os.path.join(TMP, "cfg")
 os.makedirs(cfg)
-os.environ["FOLIO_CONFIG_DIR"] = cfg
+os.environ["BPSS_CONFIG_DIR"] = cfg
 open(os.path.join(cfg, "clipboard.png"), "wb").write(diag)
 ld = GdkPixbuf.PixbufLoader.new_with_type("png")
 ld.write(diag)
@@ -68,7 +68,7 @@ check("another picture stays a plain picture", g2 and not corkembed.is_diagram(b
 fake = os.path.join(TMP, "fake-cork")
 shutil.copy(os.path.join(DATA, "fake_cork.py"), fake)
 os.chmod(fake, 0o755)
-os.environ["FOLIO_CORK"] = fake
+os.environ["BPSS_CORK"] = fake
 if i is not None:
     check("double-click opens it in Cork", insert_extras.activate(win, i))
     t0 = time.time()
@@ -91,7 +91,7 @@ out = os.path.join(TMP, "diagram.xlsx")
 win.save_to(out)
 z = zipfile.ZipFile(out)
 check("the workbook carries the diagram", any(corkembed.is_diagram(z.read(n)) for n in z.namelist() if n.startswith("xl/media/")))
-del os.environ["FOLIO_CORK"]
+del os.environ["BPSS_CORK"]
 old = os.environ.get("PATH", "")
 os.environ["PATH"] = "/nonexistent"
 MSG.clear()

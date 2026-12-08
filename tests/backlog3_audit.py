@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): the Backlog 3 commands (S3-01 to S3-13).
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): the Backlog 3 commands (S3-01 to S3-13).
 # Formulas tab's function menus, Advanced Filter, Consolidate, the Review tools, Custom Views,
 import os
 import sys
@@ -58,8 +58,8 @@ def widgets(w, kind):
 g = win.grid
 b = win.book
 TMP = tempfile.mkdtemp()
-from folio_sheets.core import Book  # noqa: E402
-from folio_sheets import data_ui, clip_ui  # noqa: E402
+from bpss_sheet.core import Book  # noqa: E402
+from bpss_sheet import data_ui, clip_ui  # noqa: E402
 
 # ---------------------------------------------------------------- S3-01 copy sheets between workbooks
 for r in range(4):
@@ -182,7 +182,7 @@ check("filter menu: Filter by Color applies", af["columns"].get(0, {}).get("colo
 b.filter_column(S, 0, None)
 
 # ---------------------------------------------------------------- S3-06 more local sources
-from folio_sheets import getdata_ui, query_ui, datasources  # noqa: E402
+from bpss_sheet import getdata_ui, query_ui, datasources  # noqa: E402
 import json as _json  # noqa: E402
 import sqlite3 as _sq  # noqa: E402
 jp = os.path.join(TMP, "people.json")
@@ -237,7 +237,7 @@ pump(0.3)
 q = getdata_ui.find_query(b, "stock")
 check("from SQLite: loaded as a table with its query", out and q and q["kind"] == "sqlite" and b.display(out[0], 3, 0) == "C3",
       (out, q))
-from folio_sheets import commands as _cmds  # noqa: E402
+from bpss_sheet import commands as _cmds  # noqa: E402
 check("Get Data menu commands are wired", all(hasattr(win, _cmds.method_name(c)) for c in ("from-source:xml", "from-source:json", "from-source:pdf", "from-source:sqlite", "from-table-range")))
 g.set_sheet(0)
 b.set_input(0, 20, 0, "k")
@@ -305,24 +305,24 @@ d = getdata_ui.ItemsNavigator(win, "json", jp)
 check("Transform Data is on", d.buttons.transform_button.get_sensitive())
 d.destroy()
 
-# ---------------------------------------------------------------- S3-04 load to a PivotTable
+# ---------------------------------------------------------------- S3-04 load to a Pivot Table
 qp = {"kind": "sqlite", "path": dbp, "item": "stock", "name": "stockP"}
 nsh = b.sheet_count
 got = getdata_ui.load(win, qp, datasources.read_sqlite(qp), "pivot", None)
 pump(0.3)
-check("load to PivotTable: a PivotTable on a new sheet", got and b.pivot_count() >= 1 and b.sheet_count == nsh + 2, (got, b.sheet_count))
+check("load to Pivot Table: a Pivot Table on a new sheet", got and b.pivot_count() >= 1 and b.sheet_count == nsh + 2, (got, b.sheet_count))
 hidden = [i for i in range(b.sheet_count) if b.sheet_info(i)["state"] == "veryHidden"]
-check("load to PivotTable: the rows on a hidden sheet", hidden, hidden)
+check("load to Pivot Table: the rows on a hidden sheet", hidden, hidden)
 pv = b.pivot(got[1]) if got else None
-check("load to PivotTable: fields from the query", pv and [f["name"] for f in pv["fields"]] == ["sku", "n", "price"], pv and pv["fields"])
+check("load to Pivot Table: fields from the query", pv and [f["name"] for f in pv["fields"]] == ["sku", "n", "price"], pv and pv["fields"])
 dlg = getdata_ui.LoadToDialog(win)
-check("Import Data: PivotTable Report and PivotChart choosable", dlg.pivot.get_sensitive() and dlg.chart.get_sensitive())
+check("Import Data: Pivot Table Report and Pivot Chart choosable", dlg.pivot.get_sensitive() and dlg.chart.get_sensitive())
 dlg.pivot.set_active(True)
 check("Import Data: where() says pivot", dlg.where()[0] == "pivot", dlg.where())
 dlg.destroy()
 
 # ---------------------------------------------------------------- S3-07 form controls, cell check boxes
-from folio_sheets import controls_ui  # noqa: E402
+from bpss_sheet import controls_ui  # noqa: E402
 import zipfile  # noqa: E402
 win.run("insert-sheet")
 pump()
@@ -486,8 +486,8 @@ check("the controls are drawn", True)
 g.set_sheet(0)
 
 # ---------------------------------------------------------------- S3-11 effect schemes
-from folio_sheets import shapes_ui, effect_schemes, themes_ui  # noqa: E402
-from folio_sheets.core import Book as _B  # noqa: E402
+from bpss_sheet import shapes_ui, effect_schemes, themes_ui  # noqa: E402
+from bpss_sheet.core import Book as _B  # noqa: E402
 g.set_sheet(0)
 si_ = b.insert_shape(0, "rect", 40, 400, 120, 60, False, False)
 g.select_object(si_)
@@ -527,7 +527,7 @@ check("Shape Styles gallery: 6 x 7", len(pop.rows) == 42)
 g.sel_objects = []
 
 # ---------------------------------------------------------------- S3-09 Analysis ToolPak
-from folio_sheets import analysis_ui, analysis as AN  # noqa: E402
+from bpss_sheet import analysis_ui, analysis as AN  # noqa: E402
 win.run("insert-sheet")
 pump()
 SA = g.sheet
@@ -655,8 +655,8 @@ check("output range", b.display(SA, 2, 8) == "1" and b.display(SA, 1, 8) == "A",
 check("Data Analysis command wired", hasattr(win, "act_data_analysis"))
 g.set_sheet(0)
 
-# ---------------------------------------------------------------- S3-10 Scenario PivotTable report
-from folio_sheets import whatif_ui  # noqa: E402
+# ---------------------------------------------------------------- S3-10 Scenario Pivot Table report
+from bpss_sheet import whatif_ui  # noqa: E402
 win.run("insert-sheet")
 pump()
 SS = g.sheet
@@ -670,7 +670,7 @@ b.set_scenarios(SS, [{"name": "Low", "cells": [(0, 1, "0.02"), (1, 1, "5")]}, {"
 
 
 def _pivot_pick(d):
-    rb = [w for w in widgets(d, Gtk.RadioButton) if w.get_label() == "Scenario PivotTable report"]
+    rb = [w for w in widgets(d, Gtk.RadioButton) if w.get_label() == "Scenario Pivot Table report"]
     rb[0].set_active(True)
     ent = widgets(d, Gtk.Entry)
     ent[0].set_text("$B$3")
@@ -688,7 +688,7 @@ except Exception as e:
     dest = None
     print("scenario pivot:", e)
 pump(0.2)
-check("Scenario PivotTable report: a PivotTable on a new sheet", dest is not None and dest is not False and b.pivot_count() == np_ + 1 and b.sheet_count == nsh + 2,
+check("Scenario Pivot Table report: a Pivot Table on a new sheet", dest is not None and dest is not False and b.pivot_count() == np_ + 1 and b.sheet_count == nsh + 2,
       (dest, b.pivot_count(), b.sheet_count))
 if dest:
     shown = [[b.display(dest, r, c) for c in range(3)] for r in range(2, 7)]
@@ -702,7 +702,7 @@ check("the sheet itself is unchanged", b.input(SS, 0, 1) == "0.05" and b.input(S
 g.set_sheet(0)
 
 # ---------------------------------------------------------------- S3-12 Ink Equation
-from folio_sheets import equation_ui  # noqa: E402
+from bpss_sheet import equation_ui  # noqa: E402
 g.set_sheet(0)
 n_obj = len(b.objects(0))
 _v = lambda x, y0, y1: [(x, y0 + i * (y1 - y0) / 10) for i in range(11)]  # noqa: E731
@@ -735,7 +735,7 @@ win.run("ink-to-math")
 check("Draw > Ink to Math opens it too (cancel inserts nothing)", len(b.objects(0)) == n_obj)
 
 # ---------------------------------------------------------------- S3-13 Map charts
-from folio_sheets import chartex_ui  # noqa: E402
+from bpss_sheet import chartex_ui  # noqa: E402
 win.run("insert-sheet")
 pump()
 SM = g.sheet

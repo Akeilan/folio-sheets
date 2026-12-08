@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): hyperlinks through the window — Insert and
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): hyperlinks through the window — Insert and
 # Edit Hyperlink (Ctrl+K), following with a click, =HYPERLINK(), Clear and Remove
 # Hyperlinks, paste, the pointer, and saving.
 import os
@@ -47,7 +47,7 @@ def fake_run(d):
 Gtk.Dialog.run = fake_run
 Gtk.MessageDialog.run = fake_run
 
-from folio_sheets.links_ui import LINK_COLOR, HyperlinkDialog  # noqa: E402
+from bpss_sheet.links_ui import LINK_COLOR, HyperlinkDialog  # noqa: E402
 
 
 class Ev:
@@ -280,7 +280,7 @@ win.run("undo")
 # ---- saved and opened again
 path = os.path.join(tempfile.mkdtemp(), "links.xlsx")
 b.save(path)
-from folio_sheets.core import Book  # noqa: E402
+from bpss_sheet.core import Book  # noqa: E402
 b2 = Book.open(path)
 check("links survive saving", (b2.link_at(S, 0, 0) or {}).get("target") == "https://www.example.org" and
       (b2.link_at(S, 3, 0) or {}).get("location") == "%s!B3" % other and

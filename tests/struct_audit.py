@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): Insert/Delete rows, columns and cells through
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): Insert/Delete rows, columns and cells through
 # the window commands, checked against the engine, undo/redo and a saved file.
 import os
 import sys
@@ -52,7 +52,7 @@ def fake_run(d):
 Gtk.Dialog.run = fake_run
 Gtk.MessageDialog.run = lambda d: Gtk.ResponseType.OK
 
-from folio_sheets.core import MAX_COLS, MAX_ROWS  # noqa: E402
+from bpss_sheet.core import MAX_COLS, MAX_ROWS  # noqa: E402
 
 g = win.grid
 b = win.book
@@ -134,7 +134,7 @@ check("redo all", b.input(1, 0, 0) == "=Sheet1!#REF!" and inp(0, 3) == "=SUM(A1:
 
 path = "/tmp/struct_audit.xlsx"
 b.save(path)
-from folio_sheets.core import Book  # noqa: E402
+from bpss_sheet.core import Book  # noqa: E402
 c = Book.open(path)
 check("saved file agrees", c.input(S, 0, 3) == "=SUM(A1:A7)" and c.value(S, 0, 3) == 17.0 and c.input(1, 0, 0) == "=Sheet1!#REF!")
 

@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): the fill handle, Fill Series, Flash Fill, Justify.
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): the fill handle, Fill Series, Fill by Example, Justify.
 import os
 import sys
 import time
@@ -127,13 +127,13 @@ win.run("fill-series")
 check("Series: growth x2 up to 100", [b.value(S, r, 0) for r in range(10, 17)] == [2.0, 4.0, 8.0, 16.0, 32.0, 64.0, None],
       [b.value(S, r, 0) for r in range(10, 17)])
 
-# Flash Fill
+# Fill by Example
 for i, name in enumerate(["Grace Hopper", "Alan Turing", "Ada Lovelace"]):
     b.set_input(S, 30 + i, 0, name)
 b.set_input(S, 30, 1, "HOPPER, G")
 g.select_cell(30, 1)
 win.run("flash-fill")
-check("Flash Fill", b.value(S, 31, 1) == "TURING, A" and b.value(S, 32, 1) == "LOVELACE, A", b.value(S, 31, 1))
+check("Fill by Example", b.value(S, 31, 1) == "TURING, A" and b.value(S, 32, 1) == "LOVELACE, A", b.value(S, 31, 1))
 
 # Justify
 b.set_input(S, 40, 5, "one two three four five six seven eight nine ten eleven twelve")

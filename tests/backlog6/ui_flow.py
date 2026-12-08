@@ -58,7 +58,7 @@ fresh(); b.set_input(S, 0, 0, "a,b,c"); b.set_input(S, 1, 0, "d,e,f"); g.refresh
 # --- flash fill
 fresh(); 
 for r, n in enumerate(["John Smith", "Mary Jones", "Ann Lee"]): b.set_input(S, r, 0, n)
-b.set_input(S, 0, 1, "John"); g.refresh(); at(1, 1); R1("flash-fill"); ck("Flash Fill takes the first names", (V(1, 1), V(2, 1)), ("Mary", "Ann"))
+b.set_input(S, 0, 1, "John"); g.refresh(); at(1, 1); R1("flash-fill"); ck("Fill by Example takes the first names", (V(1, 1), V(2, 1)), ("Mary", "Ann"))
 # --- freeze panes
 fresh(); at(1, 1); R1("freeze-panes"); st = g.state(); ck("Freeze Panes at B2", (st.freeze_rows, st.freeze_cols), (1, 1)); at(9, 9); key("ctrl+Home"); ck("Ctrl+Home goes to the first unfrozen cell", A(), (1, 1)); R1("unfreeze")
 # --- close with changes

@@ -14,7 +14,7 @@ CASES = {
  "CONVERT": "=CONVERT(1e308,\"km\",\"ang\")", "DEC2BIN": "=DEC2BIN(1e300)", "BITLSHIFT": "=BITLSHIFT(1,1e9)", "nul": "a\x00b", "newlines": "\n\n\n", "odd unicode": "=\"😀\"&UNICHAR(55357)" if False else "=UNICHAR(55357)", "UNICHAR big": "=UNICHAR(1114112)", "CHAR 0": "=CHAR(0)",
 }
 if len(sys.argv) > 3:
-    sys.path.insert(0, sys.argv[1]); import folio_sheets_core as core
+    sys.path.insert(0, sys.argv[1]); import bpss_sheet_core as core
     b = core.Book.open(sys.argv[2]); S = 0
     for i in range(5): b.set_input(S, i, 0, str(i + 1)); b.set_input(S, i, 1, str(i * 2))
     t = CASES[sys.argv[3]]; t0 = time.time()

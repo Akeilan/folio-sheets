@@ -1,37 +1,51 @@
-# Folio Sheet — source (called Folio Sheets before 0.19)
+# Spreadsheet
+
+A spreadsheet with a ribbon, for Zorin OS and Linux Mint. Part of the Basic Productivity Software
+Suite (BPSS). The package and command are `bpss-sheet`. It opens and saves `.xlsx` losslessly:
+whatever it doesn't understand is saved back untouched.
 
 | Part | What it is |
 |---|---|
-| `app/folio_sheets/` | the GTK3 Python UI |
+| `app/bpss_sheet/` | the GTK3 Python UI |
 | `engine/` | the calculation and file engine, Rust (pyo3 only; zip/deflate, XML, formulas, number formats, .xlsx, drawing via cairo/pango — all written here) |
 | `packaging/` | control file, maintainer scripts, launcher, desktop file, icons, man page, Blank.xlsx |
-| `prebuilt/folio_sheets_core.so` | the old 0.2 engine binary — kept only as the oracle for differential tests |
 
 Build:
 
-    engine/build.sh          # Rust tests + release build -> engine/out/folio_sheets_core.so
-    ./build-deb.sh [outdir]  # the .deb (uses engine/out unless FOLIO_SHEETS_ENGINE is set)
+    engine/build.sh          # Rust tests + release build -> engine/out/bpss_sheet_core.so
+    ./build-deb.sh [outdir]  # the .deb (uses engine/out unless BPSS_SHEET_ENGINE is set)
+    cd engine && cargo deny --all-features check licenses   # the engine's crate licences
+
+MIT licence; see `LICENSE`. Third-party material is listed in `NOTICE`.
+
+## 0.25.0 — new name
+
+- New name: **Spreadsheet** (`bpss-sheet`). The first start copies your settings, recent files,
+  custom dictionary, themes and AutoRecover copies from the old folders, which are left as they
+  were; file-type defaults made for the old name move to the new one.
+- Labels say what things are: Pivot Table, Pivot Chart, Fill by Example, Diagram, Text Art.
+- Help > About.
 
 ## 0.24.0 — Windows
 
-- Runs on Windows as part of Folio Studio's MSI: the engine as a Windows module, mail through the default mail program, Screen Clipping, and light or dark as Windows is set.
+- Runs on Windows as part of the suite's MSI: the engine as a Windows module, mail through the default mail program, Screen Clipping, and light or dark as Windows is set.
 
 ## 0.17.0 — Backlog 2: nothing left "not available yet"
 
 - Move or Copy > Create a copy (and Ctrl+drag a sheet tab): everything on the sheet comes along;
   its tables get new names, formulas naming the sheet name the copy.
 - Objects: Selection Pane (names, show/hide, order), Select Objects, Align and Distribute,
-  Snap to Grid / Shape, Group / Ungroup / Regroup (saved as Excel's grpSp), Rotate and Flip,
+  Snap to Grid / Shape, Group / Ungroup / Regroup (saved as grpSp groups), Rotate and Flip,
   Alt Text.
 - Data: Advanced Filter (in place or copy, unique records, computed criteria) and Consolidate
-  (by position or labels, links to the sources); Relationships and PivotTables from related
+  (by position or labels, links to the sources); Relationships and pivot tables from related
   tables (the Data Model, joined into a very hidden sheet).
 - Charts: Waterfall, Funnel, Histogram, Pareto, Box and Whisker, Treemap, Sunburst (chartEx
   parts, as Excel writes them), Radar, High-Low-Close and Contour.
 - View > Page Layout with rulers; the header and footer typed on the page.
 - Review: Allow Edit Ranges, Check Accessibility, Workbook Statistics, Select Comments;
   Data > Workbook Links (values of other workbooks kept, Refresh, Change Source, Break Link).
-- Insert: SmartArt (seven layouts, edited again from their text), Signature Line, Object
+- Insert: Diagrams (seven layouts, edited again from their text), Signature Line, Object
   (a file embedded in its icon, or linked), Copy as Picture.
 - View extras: Custom Views (Excel's own format), Background, Hide Ink, the Clipboard pane.
 - File > Share > Email: the workbook or a PDF of it attached in the mail app.
@@ -102,8 +116,8 @@ Tests:
     (cd engine && ./b.sh test --no-default-features --lib)          # Rust unit tests
     python3 tests/diff_formulas.py OLD_DIR NEW_DIR BLANK.xlsx         # 529 formulas vs the old engine
     python3 tests/roundtrip.py OLD_DIR NEW_DIR BLANK.xlsx OUT_DIR     # files read back by both engines
-    FOLIO_TEST_SCRIPT=tests/format_audit.py PYTHONPATH=app python3 -m folio_sheets
-    FOLIO_TEST_SCRIPT=tests/command_walk.py PYTHONPATH=app python3 -m folio_sheets
+    BPSS_TEST_SCRIPT=tests/format_audit.py PYTHONPATH=app python3 -m bpss_sheet
+    BPSS_TEST_SCRIPT=tests/command_walk.py PYTHONPATH=app python3 -m bpss_sheet
 
 ## 0.3.0 — cell formatting (superseded by 0.4.0)
 
@@ -117,5 +131,5 @@ Cost is about one save + load per command (instant on normal sheets, ~1.5 s at
 
 Tests (run under Xvfb from the source tree):
 
-    FOLIO_TEST_SCRIPT=tests/format_audit.py PYTHONPATH=app python3 -m folio_sheets
-    FOLIO_TEST_SCRIPT=tests/command_walk.py PYTHONPATH=app python3 -m folio_sheets
+    BPSS_TEST_SCRIPT=tests/format_audit.py PYTHONPATH=app python3 -m bpss_sheet
+    BPSS_TEST_SCRIPT=tests/command_walk.py PYTHONPATH=app python3 -m bpss_sheet

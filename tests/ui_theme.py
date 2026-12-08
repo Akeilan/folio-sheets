@@ -1,12 +1,12 @@
-# X2-01: run inside Folio Sheet (FOLIO_TEST_SCRIPT) started under GTK_THEME=Adwaita:dark or
-# FolioTestColour (theme_run.sh); every ribbon tab, the File view, the task panes and every dialog
+# X2-01: run inside Spreadsheet (BPSS_TEST_SCRIPT) started under GTK_THEME=Adwaita:dark or
+# BpssTestColour (theme_run.sh); every ribbon tab, the File view, the task panes and every dialog
 # a command opens keep their own colours, and all text stays readable.
 import os
 import sys
 import time
 import traceback
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(os.environ["FOLIO_TEST_SCRIPT"])))
+sys.path.insert(0, os.path.dirname(os.path.abspath(os.environ["BPSS_TEST_SCRIPT"])))
 import themecheck  # noqa: E402
 from gi.repository import Gtk  # noqa: E402
 
@@ -29,14 +29,14 @@ def look(w, where):
     for p in probs:
         print("FAIL " + p, flush=True)
     if probs:
-        themecheck.save(w, os.path.join(OUT, "theme_%s%s_%s.png" % (themecheck.mode(), os.environ.get("FOLIO_THEME", ""), where.replace(" ", "_").replace("/", "_"))))
+        themecheck.save(w, os.path.join(OUT, "theme_%s%s_%s.png" % (themecheck.mode(), os.environ.get("BPSS_THEME", ""), where.replace(" ", "_").replace("/", "_"))))
     FAILS.extend(probs)
     if not probs:
         print("PASS %s (%s)" % (where, themecheck.mode()), flush=True)
 
 
 try:
-    print("theme", os.environ.get("GTK_THEME"), "mode", themecheck.mode(), "app", os.environ.get("FOLIO_THEME", "desktop"))
+    print("theme", os.environ.get("GTK_THEME"), "mode", themecheck.mode(), "app", os.environ.get("BPSS_THEME", "desktop"))
     b = win.book
     for r in range(6):
         for c in range(4):
@@ -81,7 +81,7 @@ try:
     Gtk.MessageDialog.run = look_run
     Gtk.NativeDialog.run = lambda d: Gtk.ResponseType.CANCEL
     Gtk.PrintOperation.run = lambda *a: Gtk.PrintOperationResult.CANCEL
-    from folio_sheets import commands
+    from bpss_sheet import commands
     skip = {"close", "exit", "new", "open", "print", "new-window", "help", "switch-windows", "context-menu", "share",
             "account", "feedback", "send-attachment", "send-pdf"}
     import inspect

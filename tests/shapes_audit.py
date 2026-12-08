@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): SH-21 shapes, text boxes and WordArt — the Shapes
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): SH-21 shapes, text boxes and Text Art — the Shapes
 # gallery, drawing on the sheet, typing in a shape, the Shape Format tab, saving.
 import os
 import sys
@@ -28,8 +28,8 @@ def pump(t=0.05):
         time.sleep(0.005)
 
 
-from folio_sheets.core import Book  # noqa: E402
-from folio_sheets import shapes_ui  # noqa: E402
+from bpss_sheet.core import Book  # noqa: E402
+from bpss_sheet import shapes_ui  # noqa: E402
 
 win.resize(1280, 800)
 pump(0.4)
@@ -149,14 +149,14 @@ win.shapes.editor[1].get_buffer().set_text("A note")
 win.shapes.finish()
 check("its text", b.shape_info(S, ti)["text"] == "A note")
 
-# WordArt
+# Text Art
 win.grid.deselect_objects()
 win.on_object_selection()
 win.run("wordart-insert:3")
 pump(0.2)
 wi = len(objs()) - 1
 wv = b.shape_info(S, wi)
-check("WordArt: outlined text, no box", wv["textbox"] and wv["fill"] is None and wv["outline"] == 0x4472C4 and wv["size"] == 36, wv)
+check("Text Art: outlined text, no box", wv["textbox"] and wv["fill"] is None and wv["outline"] == 0x4472C4 and wv["size"] == 36, wv)
 if win.shapes.editor:
     win.shapes.editor[1].get_buffer().set_text("Sales 2026")
     win.shapes.finish()

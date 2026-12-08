@@ -1,7 +1,7 @@
 # Backlog 6 probe: structure edits, references following them, copy/fill, sort, names, undo.
 import sys
 sys.path.insert(0, sys.argv[1])
-import folio_sheets_core as core
+import bpss_sheet_core as core
 BL = sys.argv[2]
 n = [0, 0]
 def ck(name, got, want):

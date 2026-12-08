@@ -2,7 +2,7 @@
 import sys, random, itertools, time, functools
 print = functools.partial(print, flush=True)
 sys.path.insert(0, sys.argv[1])
-import folio_sheets_core as core
+import bpss_sheet_core as core
 b = core.Book.open(sys.argv[2]); S = 0
 for i in range(5): b.set_input(S, i, 0, str(i + 1)); b.set_input(S, i, 1, "t%d" % i)
 random.seed(6)

@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): Backlog 6 editing behaviour driven with real X input (xdotool).
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): Backlog 6 editing behaviour driven with real X input (xdotool).
 import shutil as _sh
 if _sh.which("xdotool") is None or not __import__("os").environ.get("DISPLAY"):
     print("NOTE no X display or no xdotool (Wayland, or xdotool not installed); real-input checks skipped")

@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): the Backlog 4 items.
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): the Backlog 4 items.
 # Formulas tab's function menus, Advanced Filter, Consolidate, the Review tools, Custom Views,
 import os
 import sys
@@ -58,11 +58,11 @@ def widgets(w, kind):
 g = win.grid
 b = win.book
 TMP = tempfile.mkdtemp()
-from folio_sheets.core import Book  # noqa: E402
-from folio_sheets import data_ui, clip_ui  # noqa: E402
+from bpss_sheet.core import Book  # noqa: E402
+from bpss_sheet import data_ui, clip_ui  # noqa: E402
 
 # ---------------------------------------------------------------- S3-14 states and provinces
-from folio_sheets import chartex_ui  # noqa: E402
+from bpss_sheet import chartex_ui  # noqa: E402
 
 rows = [("State", "Sales"), ("Guangdong", "40"), ("Kerala", "12"), ("Gauteng", "7"), ("Bali", "3"),
         ("Kaliningrad", "9")]
@@ -105,7 +105,7 @@ check("S3-15: a map chart draws with the network refused", made, _blocked)
 check("S3-15: and nothing tried to connect", not _blocked, _blocked)
 
 # ---------------------------------------------------------------- S3-17 Insert > Object > Create New
-from folio_sheets import insert_extras  # noqa: E402
+from bpss_sheet import insert_extras  # noqa: E402
 
 kinds = insert_extras.new_object_kinds()
 _possible = [k for k in insert_extras.NEW_OBJECT_KINDS if insert_extras._template_path(k[1], k[2])]
@@ -113,8 +113,8 @@ if _possible:
     check("S3-17: Create New offers the kinds this computer can make", len(kinds) == len(_possible) and len(kinds) >= 1,
           [k[0] for k in kinds])
 else:
-    print("NOTE no other Folio app is installed here; Create New has nothing to offer")
-    check("S3-17: Create New offers nothing where no other Folio app is installed", kinds == [], kinds)
+    print("NOTE no other suite app is installed here; Create New has nothing to offer")
+    check("S3-17: Create New offers nothing where no other suite app is installed", kinds == [], kinds)
 if kinds:
     label, template, stem, ext = kinds[0]
     name, body = insert_extras._new_object_body(template, stem, ext)
@@ -146,8 +146,8 @@ try:
     import datetime as _dt
 
     _key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-    _sub = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Ron Shillings"),
-                      x509.NameAttribute(NameOID.ORGANIZATION_NAME, "Folio")])
+    _sub = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Sam Example"),
+                      x509.NameAttribute(NameOID.ORGANIZATION_NAME, "BPSS test")])
     _cert = (x509.CertificateBuilder().subject_name(_sub).issuer_name(_sub)
              .public_key(_key.public_key()).serial_number(x509.random_serial_number())
              .not_valid_before(_dt.datetime.utcnow() - _dt.timedelta(days=1))
@@ -169,7 +169,7 @@ if HAVE_CRYPTO:
         for c, v in enumerate(row):
             b.set_input(SS, r, c, v)
     pump()
-    DIALOG.append(lambda d: ([e.set_text(t) for e, t in zip(d.entries, ("Ron Shillings", "Owner", "ron@example.org", ""))],
+    DIALOG.append(lambda d: ([e.set_text(t) for e, t in zip(d.entries, ("Sam Example", "Owner", "sam@example.org", ""))],
                              Gtk.ResponseType.OK)[1])
     win.run("signature-line")
     pump(0.2)
@@ -181,12 +181,12 @@ if HAVE_CRYPTO:
     check("S3-16: a wrong password is refused", not ok and "couldn't be opened" in why, why)
 
     ok, who = insert_extras.sign_with_certificate(win, si, P12, "secret")
-    check("S3-16: signed with the certificate", ok and who == "Ron Shillings", (ok, who))
+    check("S3-16: signed with the certificate", ok and who == "Sam Example", (ok, who))
     si = g.sel_objects[0]
     r = insert_extras.check_signature(win, si)
     check("S3-16: and the signature checks out", r and r["valid"] and r["unchanged"] and not r["expired"], r)
     check("S3-16: it names the certificate it was signed with",
-          r and r["signer"] == "Ron Shillings" and r["issuer"] == "Ron Shillings" and r["algorithm"] == "RSA-SHA256", r)
+          r and r["signer"] == "Sam Example" and r["issuer"] == "Sam Example" and r["algorithm"] == "RSA-SHA256", r)
 
     # change the sheet underneath it: the signature must notice
     b.set_input(SS, 1, 1, "9999")
@@ -204,7 +204,7 @@ if HAVE_CRYPTO:
     rec = insert_extras.png_chunk(pic, insert_extras.SIG_CHUNK).decode().split("\n")
     rec[1] = "Someone Else"
     bad = insert_extras._png_add_chunk(
-        insert_extras.signature_png("Ron Shillings", "Owner", "ron@example.org", "Someone Else", "01/01/2026"),
+        insert_extras.signature_png("Sam Example", "Owner", "sam@example.org", "Someone Else", "01/01/2026"),
         insert_extras.SIG_CHUNK, "\n".join(rec).encode())
     x, y, w, h = b.objects(SS)[si]["rect"]
     bi = b.insert_picture(SS, bad, x + 300, y, w, h)
@@ -212,7 +212,7 @@ if HAVE_CRYPTO:
     check("S3-16: a signature with the name swapped does not pass", rb and not rb["valid"], rb)
 
 # ---------------------------------------------------------------- S4-02 Transform Data on combined files
-from folio_sheets import getdata_ui as G, query_ui  # noqa: E402
+from bpss_sheet import getdata_ui as G, query_ui  # noqa: E402
 
 FOLD = os.path.join(TMP, "monthly")
 os.makedirs(FOLD, exist_ok=True)
@@ -266,7 +266,7 @@ if where:
           loc and loc[2]["ref"][2] == 4, loc and loc[2]["ref"])
 
 # ---------------------------------------------------------------- S3-18 Data Model as Excel's own
-from folio_sheets import model_ui, pivot_ui  # noqa: E402
+from bpss_sheet import model_ui, pivot_ui  # noqa: E402
 
 win.run("insert-sheet")
 pump()
@@ -325,13 +325,13 @@ pump(0.3)
 check("S3-18: From Data Model opens the dialog, not a refusal", _seen.get("model_usable"), _seen)
 check("S3-18: with the Data Model already chosen", _seen.get("model_on"), _seen)
 pi = pivot_ui.current(win)
-check("S3-18: and it makes a PivotTable", pi is not None)
+check("S3-18: and it makes a Pivot Table", pi is not None)
 if pi is not None:
     _p = b.pivot(pi)
     _names = [f["name"] for f in _p["fields"]]
     check("S3-18: whose fields come from both related tables",
           ("%s.Manager" % REGIONS) in _names and ("%s.Amount" % SALES) in _names, _names)
-    # Show Details gives the rows behind a value, on a Data Model PivotTable too
+    # Show Details gives the rows behind a value, on a Data Model Pivot Table too
     _lay = pivot_ui.layout_of(_p)
     _fm = _names.index("%s.Manager" % REGIONS)
     _fa = _names.index("%s.Amount" % SALES)
@@ -343,7 +343,7 @@ if pi is not None:
     _cells = [(r, c) for r in range(24) for c in range(12)
               if b.pivot_at(g.sheet, r, c) == pi and b.display(g.sheet, r, c)]
     _target = _cells[-1] if _cells else None
-    check("S3-18: the PivotTable is on the sheet to drill into", _target is not None, len(_cells))
+    check("S3-18: the Pivot Table is on the sheet to drill into", _target is not None, len(_cells))
     if _target:
         pivot_ui.show_details(win, _target[0], _target[1])
     pump(0.3)

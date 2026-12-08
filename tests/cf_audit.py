@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): conditional formatting from the menu, the
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): conditional formatting from the menu, the
 # rule dialogs, Manage Rules, Clear Rules, copy/paste and the file.
 import os
 import sys
@@ -68,7 +68,7 @@ def sel(r1, c1, r2, c2):
 
 
 # the menu builds (with its galleries)
-from folio_sheets import cf_ui
+from bpss_sheet import cf_ui
 items = cf_ui.menu(win)
 cmds = [it[1] for it in items if isinstance(it, tuple) and it[0] != "#"]
 check("the menu has the rule commands", "conditional-formatting:gt" in cmds and "conditional-formatting:manage" in cmds)
@@ -231,7 +231,7 @@ check("undo brings them back", b.cf_at(S, 0, 1) is not None)
 # saved and opened again
 path = "/tmp/cf_audit.xlsx"
 win.save_to(path)
-from folio_sheets import core
+from bpss_sheet import core
 b2 = core.Book.open(path)
 check("the rules are saved", len(b2.cf_rules(0)) == len(b.cf_rules(S)) and b2.cf_at(0, 1, 0)["fill"] == 0xFFC7CE,
       (len(b2.cf_rules(0)), len(b.cf_rules(S))))
@@ -239,7 +239,7 @@ win.run("conditional-formatting:clear-sheet")
 check("Clear Rules from Entire Sheet", b.cf_rules(S) == [])
 win.run("undo")
 pump(0.1)
-shot = os.environ.get("FOLIO_SHOT", "/tmp/cf_audit.png")
+shot = os.environ.get("BPSS_SHOT", "/tmp/cf_audit.png")
 b.render_png(S, shot, g.params({"width": 900.0, "height": 500.0}))
 
 print("ERRORS IN CALLBACKS: %d" % len(ERRORS))

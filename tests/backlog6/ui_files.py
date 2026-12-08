@@ -42,7 +42,7 @@ info("20 page scrolls seconds", round(time.time() - t0, 2))
 # save csv
 bk = load(w("s.csv", b"a,b\r\n1.50,\"x,y\"\r\n2024-03-15,50%\r\n")); out = os.path.join(T, "out.csv"); win.save_csv(out); info("csv written", open(out, "rb").read())
 # odd workbooks
-import folio_sheets_core as core
+import bpss_sheet_core as core
 good = open(px.replace("big.xlsx", "x.xlsx"), "wb") if False else None
 bk = core.Book.open(win.app.blank_template()); bk.set_input(0, 0, 0, "hello"); pg = os.path.join(T, "good.xlsx"); bk.save(pg); raw = open(pg, "rb").read()
 cases = {"truncated.xlsx": raw[: len(raw) // 2], "garbage.xlsx": b"this is not a zip file at all", "empty.xlsx": b"", "notxlsx.xlsx": open("/tmp/b6/hang.png", "rb").read() if os.path.exists("/tmp/b6/hang.png") else b"\x89PNG", "docx-as-xlsx.xlsx": None}

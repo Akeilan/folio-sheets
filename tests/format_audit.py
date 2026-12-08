@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): every formatting command through the real
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): every formatting command through the real
 # window handlers, checked against the engine, the file and undo/redo.
 import os
 import sys
@@ -63,7 +63,7 @@ Gtk.MessageDialog.run = fake_run
 g = win.grid
 b = win.book
 S = 0
-from folio_sheets.core import MAX_ROWS, MAX_COLS  # noqa: E402
+from bpss_sheet.core import MAX_ROWS, MAX_COLS  # noqa: E402
 
 
 def sel(*rgs, active=None):
@@ -275,9 +275,9 @@ win.cancel_copy() if hasattr(win, "cancel_copy") else None
 
 # ------------------------------------------------------------------ cell styles
 sel((60, 0, 60, 0))
-from folio_sheets import format_cells as FC  # noqa: E402
+from bpss_sheet import format_cells as FC  # noqa: E402
 FC.pick_cell_style = lambda w: [it for it in FC.CELL_STYLES[0][1] if it[0] == "Good"][0]
-import folio_sheets.formatting as FM  # noqa: E402
+import bpss_sheet.formatting as FM  # noqa: E402
 run("cell-styles")
 check("cell style Good", st(60, 0)["fill"] == 0xC6EFCE and st(60, 0)["color"] == 0x006100, st(60, 0))
 
@@ -322,7 +322,7 @@ def fc_number(d):
         d.nb.set_current_page(i)
         dlg_shot(d, "fc_" + name)
     d.nb.set_current_page(0)
-    from folio_sheets.format_cells import _select_row
+    from bpss_sheet.format_cells import _select_row
     _select_row(d.cat_tv, "Currency")
     pump(0.05)
     d.dec_spin.set_value(1)
@@ -337,7 +337,7 @@ check("negative uses the first negative style", win.book.display(S, 70, 1) == "-
 
 
 def fc_custom(d):
-    from folio_sheets.format_cells import _select_row
+    from bpss_sheet.format_cells import _select_row
     _select_row(d.cat_tv, "Custom")
     pump(0.05)
     d.custom_entry.set_text('0.000" kg"')
@@ -352,7 +352,7 @@ check("custom number format", win.book.display(S, 70, 0) == "1234.500 kg", win.b
 def fc_font(d):
     d.nb.set_current_page(2)
     d.font_entry.set_text("DejaVu Sans Mono")
-    from folio_sheets.format_cells import _select_row
+    from bpss_sheet.format_cells import _select_row
     _select_row(d.fstyle_tv, "Bold Italic")
     d.size_entry.set_text("13")
     d.ul_combo.set_active(1)
@@ -510,7 +510,7 @@ for name in ("xl/styles.xml", "xl/worksheets/sheet1.xml"):
     except Exception as e:
         okx = str(e)
     check("well-formed " + name, okx is True, okx)
-from folio_sheets.core import Book  # noqa: E402
+from bpss_sheet.core import Book  # noqa: E402
 b2 = Book.open(path)
 check("reopened: fill, merge, number format", b2.cell_style(S, 79, 0)["style_index"] > 0 and any(tuple(m) == (81, 0, 82, 1) for m in b2.merges(S))
       and b2.display(S, 70, 0) == "1234.500 kg")
@@ -554,7 +554,7 @@ check("and the cells beside them don't",
 import tempfile as _tf  # noqa: E402
 _p = _tf.mktemp(suffix=".xlsx")
 b.save(_p)
-from folio_sheets.core import Book as _Book  # noqa: E402
+from bpss_sheet.core import Book as _Book  # noqa: E402
 _b2 = _Book.open(_p)
 check("column and row formatting reach empty cells after saving",
       _b2.cell_style(S, 700, 20)["bold"] and _b2.cell_style(S, 30, 99)["italic"])

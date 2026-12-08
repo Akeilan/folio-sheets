@@ -1,6 +1,6 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): SH-20 PivotTables — Insert › PivotTable, the PivotTable
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): SH-20 Pivot Tables — Insert › Pivot Table, the Pivot Table
 # Fields pane, the Analyze and Design tabs, filter drop-downs, Value Field Settings, Show Details,
-# Refresh, Move, Recommended PivotTables, saving and opening.
+# Refresh, Move, Recommended Pivot Tables, saving and opening.
 import os
 import sys
 import tempfile
@@ -29,8 +29,8 @@ def pump(t=0.05):
         time.sleep(0.005)
 
 
-from folio_sheets.core import Book  # noqa: E402
-from folio_sheets import pivot_ui as P  # noqa: E402
+from bpss_sheet.core import Book  # noqa: E402
+from bpss_sheet import pivot_ui as P  # noqa: E402
 
 INFO = []
 win.dialogs.info = lambda text, title="": INFO.append((title, text))
@@ -69,12 +69,12 @@ go(0, 1, 1)
 
 # ---- the ribbon
 ins = win.ribbon.tab_by_name("Insert")
-check("Insert has PivotTable and Recommended PivotTables", ins is not None)
-check("the PivotTable tabs are hidden outside a PivotTable", not win.ribbon.tab_by_name("PivotTable Analyze").button.get_visible())
+check("Insert has Pivot Table and Recommended Pivot Tables", ins is not None)
+check("the Pivot Table tabs are hidden outside a Pivot Table", not win.ribbon.tab_by_name("Pivot Table Analyze").button.get_visible())
 
-# ---- Create PivotTable
+# ---- Create Pivot Table
 d = P.CreateDialog(win)
-check("Create PivotTable picks the data around the active cell", d.source.get_text() == "Sheet1!$A$1:$D$7", d.source.get_text())
+check("Create Pivot Table picks the data around the active cell", d.source.get_text() == "Sheet1!$A$1:$D$7", d.source.get_text())
 check("a new worksheet by default", d.r_new.get_active())
 check("the Data Model: add this data to it; use it once it has tables", d.model.get_sensitive() and not d.r_model.get_sensitive())
 err = d.apply()
@@ -85,9 +85,9 @@ PS = g.sheet
 check("on a new sheet in front of the data", b().sheet_info(PS)["name"] == "Sheet2" and sheet("Sheet1") == PS + 1, b().sheet_info(PS)["name"])
 check("with the active cell in it, at A3", g.sel.active == (2, 0) and P.current(win) == 0)
 check("the field list opens", win.pivot_pane.get_visible() and win.pivot_pane.i == 0)
-check("the Analyze and Design tabs show", win.ribbon.tab_by_name("PivotTable Analyze").button.get_visible()
+check("the Analyze and Design tabs show", win.ribbon.tab_by_name("Pivot Table Analyze").button.get_visible()
       and win.ribbon.tab_by_name("Design").button.get_visible())
-check("an empty PivotTable says so", tx(PS, 2, 0) != "" or b().pivot(0)["out"] is not None)
+check("an empty Pivot Table says so", tx(PS, 2, 0) != "" or b().pivot(0)["out"] is not None)
 pane = win.pivot_pane
 names = [r.field_name for r in pane.fields.get_children()]
 check("the pane lists the fields", names == ["Region", "Product", "Sales", "Units"], names)
@@ -166,7 +166,7 @@ try:
     b().set_input(PS, 3, 1, "5")
     typed = False
 except ValueError as e:
-    typed = "PivotTable" in str(e)
+    typed = "Pivot Table" in str(e)
 check("its values can't be typed over", typed)
 b().set_input(PS, 2, 1, "Total Sales")
 check("a value's caption can be renamed by typing", b().pivot(0)["values"][0]["name"] == "Total Sales")
@@ -237,7 +237,7 @@ od = P.OptionsDialog(win, 0)
 od.checks["grand_cols"].set_active(False)
 err = od.apply()
 od.d.destroy()
-check("PivotTable Options: grand totals for columns off", err is None and not b().pivot(0)["grand_cols"], err)
+check("Pivot Table Options: grand totals for columns off", err is None and not b().pivot(0)["grand_cols"], err)
 win.run("pivot-design:grand:on")
 # source changes; Refresh
 S1 = sheet("Sheet1")
@@ -248,7 +248,7 @@ win.run("pivot-refresh")
 check("Refresh reads the source again", tx(PS, 3, 1) == "135", tx(PS, 3, 1))
 b().set_input(S1, 1, 2, "10")
 win.run("refresh-all")
-check("Data › Refresh All refreshes PivotTables", tx(PS, 3, 1) == "45", tx(PS, 3, 1))
+check("Data › Refresh All refreshes Pivot Tables", tx(PS, 3, 1) == "45", tx(PS, 3, 1))
 # rows added below the source: Change Data Source
 for c, v in enumerate(["South", "Kiwis", "3", "1"]):
     b().set_input(S1, 7, c, v)
@@ -264,14 +264,14 @@ md.location.set_text("Sheet2!$F$5")
 err = md.apply()
 md.d.destroy()
 p = b().pivot(0)
-check("Move PivotTable", err is None and p["out"][0] == 4 and p["out"][1] == 5 and tx(PS, 6, 5) == "Row Labels" and tx(PS, 4, 5) == "Product" and tx(PS, 2, 0) == "",
+check("Move Pivot Table", err is None and p["out"][0] == 4 and p["out"][1] == 5 and tx(PS, 6, 5) == "Row Labels" and tx(PS, 4, 5) == "Product" and tx(PS, 2, 0) == "",
       (err, p["out"]))
 win.run("undo")
 check("undone", b().pivot(0)["out"][:2] == (0, 0) and tx(PS, 2, 0) == "Row Labels", b().pivot(0)["out"])
 # Select
 go(PS, 3, 0)
 win.run("pivot-select:entire")
-check("Select › Entire PivotTable", tuple(g.sel.ranges[-1]) == tuple(b().pivot(0)["out"]), g.sel.ranges)
+check("Select › Entire Pivot Table", tuple(g.sel.ranges[-1]) == tuple(b().pivot(0)["out"]), g.sel.ranges)
 go(PS, 3, 0)
 # rows through it can't be inserted
 try:
@@ -307,11 +307,11 @@ win.run("undo")
 
 # ---- leaving it hides the tabs
 go(PS, 30, 10)
-check("outside: tabs and pane go", not win.ribbon.tab_by_name("PivotTable Analyze").button.get_visible() and not win.pivot_pane.get_visible())
+check("outside: tabs and pane go", not win.ribbon.tab_by_name("Pivot Table Analyze").button.get_visible() and not win.pivot_pane.get_visible())
 go(PS, 3, 0)
 check("back inside: they come back", win.ribbon.tab_by_name("Design").button.get_visible() and win.pivot_pane.get_visible())
 
-# ---- Recommended PivotTables
+# ---- Recommended Pivot Tables
 go(sheet("Sheet1"), 2, 1)
 rd = P.RecommendedDialog(win)
 titles = [t for t, *_ in rd.items]
@@ -335,7 +335,7 @@ check("it paints", True)
 xfile = os.path.join(tempfile.mkdtemp(), "pivots.xlsx")
 win.save_to(xfile)
 again = Book.open(xfile)
-check("saved: both PivotTables come back", again.pivot_count() == 2, again.pivot_count())
+check("saved: both Pivot Tables come back", again.pivot_count() == 2, again.pivot_count())
 q = again.pivot(0)
 check("with their layout and fields", q["name"] == "Sales by Region" and q["rows"] == [0] and q["values"][0]["name"] == "Sum of Sales"
       and q["style"] == "PivotStyleMedium9" and q["refreshable"], q)

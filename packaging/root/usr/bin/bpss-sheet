@@ -1,0 +1,6 @@
+#!/bin/sh
+# Spreadsheet launcher
+export BPSS_SHEET_SHARE=/usr/share/bpss-sheet
+PYTHONPATH=/usr/lib/bpss-sheet${PYTHONPATH:+:$PYTHONPATH}
+export PYTHONPATH
+exec "${BPSS_PYTHON:-/usr/bin/python3}" -m bpss_sheet "$@"

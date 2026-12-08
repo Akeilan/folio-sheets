@@ -5,7 +5,7 @@ use std::path::Path;
 fn main() {
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
         // the Windows build links to the GTK runtime it ships with
-        if let Ok(d) = std::env::var("FOLIO_WIN_LIBDIR") {
+        if let Ok(d) = std::env::var("BPSS_WIN_LIBDIR") {
             println!("cargo:rustc-link-search=native={}", d);
         }
         println!("cargo:rerun-if-changed=build.rs");

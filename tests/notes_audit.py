@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): notes and threaded comments from the Review
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): notes and threaded comments from the Review
 # tab, the context menu and the keyboard; the Comments pane; the file.
 import os
 import sys
@@ -32,7 +32,7 @@ Gtk.MessageDialog.run = lambda d: Gtk.ResponseType.OK
 g = win.grid
 b = win.book
 S = 0
-from folio_sheets import notes_ui
+from bpss_sheet import notes_ui
 me = notes_ui.author()
 b.set_input(S, 1, 1, "Budget")
 g.select_cell(1, 1)
@@ -132,7 +132,7 @@ win.run("undo")
 # saved and opened again
 path = "/tmp/notes_audit.xlsx"
 win.save_to(path)
-from folio_sheets import core
+from bpss_sheet import core
 b2 = core.Book.open(path)
 check("the note is saved", b2.note(0, 1, 1)["text"].endswith("Ask about Q3"))
 t2 = b2.thread(0, 4, 2)
@@ -150,7 +150,7 @@ win.run("undo")
 check("undo brings them back", b.note(S, 1, 1) is not None and b.thread(S, 4, 2) is not None)
 
 b.show_notes(S, [(1, 1)], True)
-shot = os.environ.get("FOLIO_SHOT", "/tmp/notes_audit.png")
+shot = os.environ.get("BPSS_SHOT", "/tmp/notes_audit.png")
 b.render_png(S, shot, g.params({"width": 600.0, "height": 260.0}))
 print("ERRORS IN CALLBACKS: %d" % len(ERRORS))
 for e in ERRORS[:5]:

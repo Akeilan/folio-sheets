@@ -1,7 +1,7 @@
 # Backlog 6 probe 2: worksheet functions against the worked examples in Excel's own documentation.
 import sys, math
 sys.path.insert(0, sys.argv[1])
-import folio_sheets_core as core
+import bpss_sheet_core as core
 b = core.Book.open(sys.argv[2]); S = 0
 db = [["Tree", "Height", "Age", "Yield", "Profit", "Height"], ["=\"=Apple\"", ">10", "", "", "", "<16"], ["=\"=Pear\"", "", "", "", "", ""],
       ["Tree", "Height", "Age", "Yield", "Profit", ""], ["Apple", "18", "20", "14", "105", ""], ["Pear", "12", "12", "10", "96", ""], ["Cherry", "13", "14", "9", "105", ""], ["Apple", "14", "15", "10", "75", ""], ["Pear", "9", "8", "8", "76.8", ""], ["Apple", "8", "9", "6", "45", ""]]

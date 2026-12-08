@@ -3,7 +3,7 @@
 # process an empty network namespace — no interfaces but loopback — so anything
 # that tried to fetch a map would fail rather than quietly succeed.
 set -e
-cd /home/claude/folio-sheets
+cd /home/claude/bpss-sheet
 mkdir -p /srv/jammy/src/fse
 rm -rf /srv/jammy/src/fse/src; cp -r engine/src /srv/jammy/src/fse/
 rm -rf /srv/jammy/src/fse/testdata; cp -r engine/testdata /srv/jammy/src/fse/

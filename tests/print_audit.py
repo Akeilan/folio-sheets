@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): Page Layout commands, Page Setup, page
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): Page Layout commands, Page Setup, page
 # breaks, Page Break Preview, the Backstage Print page, printing and Export to PDF.
 import os
 import sys
@@ -113,7 +113,7 @@ check("back to Normal", not g.params()["page_breaks"])
 
 # Export to PDF
 pdf = "/tmp/print_audit.pdf"
-from folio_sheets import print_ui
+from bpss_sheet import print_ui
 n = print_ui.write_pdf(win, pdf)
 data = open(pdf, "rb").read()
 def pdf_pages(path):
@@ -146,7 +146,7 @@ win.backstage.close()
 # saved and opened again
 path = "/tmp/print_audit.xlsx"
 win.save_to(path)
-from folio_sheets import core
+from bpss_sheet import core
 b2 = core.Book.open(path)
 p2 = b2.page_setup(0)
 check("page setup is saved", p2["landscape"] and p2["paper"] == 9 and p2["fit"] == (1, 1) and p2["title_rows"] == (0, 0)

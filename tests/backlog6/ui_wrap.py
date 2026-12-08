@@ -10,5 +10,5 @@ def _save_then_exit(code):
         print("SAVE-AT-EXIT FAILED", _name, type(e).__name__, str(e)[:200], flush=True)
     _exit(code)
 os._exit = _save_then_exit
-os.environ["FOLIO_TEST_SCRIPT"] = os.environ["AUDIT"]
+os.environ["BPSS_TEST_SCRIPT"] = os.environ["AUDIT"]
 exec(compile(open(os.environ["AUDIT"]).read(), os.environ["AUDIT"], "exec"))

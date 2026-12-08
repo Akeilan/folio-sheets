@@ -1,11 +1,12 @@
 [package]
-name = "folio_sheets_core"
+name = "bpss_sheet_core"
 version = "1.0.0"
+license = "MIT"
 edition = "2021"
-description = "Folio Sheet calculation and file engine"
+description = "Spreadsheet calculation and file engine"
 
 [lib]
-name = "folio_sheets_core"
+name = "bpss_sheet_core"
 crate-type = ["cdylib", "rlib"]
 
 [features]

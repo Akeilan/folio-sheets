@@ -1,6 +1,6 @@
 import sys, zipfile, re
 sys.path.insert(0, sys.argv[1])
-import folio_sheets_core as core
+import bpss_sheet_core as core
 print(core.Book.render_png.__text_signature__, core.Book.render_png.__doc__)
 z = zipfile.ZipFile("/tmp/b6/rt_in.xlsx"); x = z.read("xl/charts/chart4.xml").decode()
 print(re.findall(r"<(valAx|catAx)>.*?<axPos val=\"(\w)\"/>", x), re.findall(r"<a:t>(.*?)</a:t>", x))

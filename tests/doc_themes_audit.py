@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): SH-22 document themes — Page Layout › Themes, Colors,
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): SH-22 document themes — Page Layout › Themes, Colors,
 # Fonts, Effects; the palette and everything in theme colours and fonts follow; custom sets; .thmx files.
 import os
 import sys
@@ -28,9 +28,9 @@ def pump(t=0.05):
         time.sleep(0.005)
 
 
-from folio_sheets.core import Book  # noqa: E402
-from folio_sheets import themes_ui as T  # noqa: E402
-from folio_sheets import ribbon_defs as R  # noqa: E402
+from bpss_sheet.core import Book  # noqa: E402
+from bpss_sheet import themes_ui as T  # noqa: E402
+from bpss_sheet import ribbon_defs as R  # noqa: E402
 
 INFO = []
 win.dialogs.info = lambda text, title="": INFO.append((title, text))
@@ -100,7 +100,7 @@ win.run("fill-color:%X" % R.theme_ref(4))
 b().set_input(S, 0, 1, "Title")
 g.sel.ranges = [(0, 1, 0, 1)]
 g.sel.active = (0, 1)
-from folio_sheets.format_cells import CELL_STYLES  # noqa: E402
+from bpss_sheet.format_cells import CELL_STYLES  # noqa: E402
 title = [c for h, items in CELL_STYLES for n, c in items if n == "Title"][0]
 win.apply_style("Cell Style: Title", title)
 accent = [c for h, items in CELL_STYLES for n, c in items if n == "40% - Accent2"]
@@ -121,7 +121,7 @@ b().add_sparklines(S, "column", "A4:D4", "E4")
 # ---- Colors
 pop = T.colors_menu(win)
 names = [r.label_text for r in pop.rows]
-check("Colors lists the colour sets", names[:3] == ["Office", "Office 2023", "Office 2007 - 2010"] and "Green" in names
+check("Colors lists the colour sets", names[:3] == ["Standard", "Modern", "Classic"] and "Green" in names
       and len(names) >= 20, names[:5])
 click_row(pop, "Green")
 info = b().theme_info()
@@ -140,7 +140,7 @@ check("redo again", b().theme_info()["colors_name"] == "Green")
 # ---- Fonts
 pop = T.fonts_menu(win)
 names = [r.label_text for r in pop.rows]
-check("Fonts lists the font sets", "Office" in names and "Georgia" in names and "Franklin Gothic" in names, names[:4])
+check("Fonts lists the font sets", "Standard" in names and "Georgia" in names and "Franklin Gothic" in names, names[:4])
 click_row(pop, "Georgia")
 info = b().theme_info()
 check("picking one changes headings and body fonts", info["major"] == "Georgia" and info["minor"] == "Georgia")
@@ -151,7 +151,7 @@ check("the Title cell style is in the headings font, and follows it", b().cell_s
 # ---- Themes
 pop = T.themes_menu(win)
 cards = [c.theme_name for c in pop.cards]
-check("Themes shows this workbook's theme and the ready-made ones", "Facet" in cards and "Office Theme" in cards, cards)
+check("Themes shows this workbook's theme and the ready-made ones", "Facet" in cards and "Basic" in cards, cards)
 click_row(pop, "Facet")
 info = b().theme_info()
 check("a theme changes colours and fonts together", info["name"] == "Facet" and info["colors"][4] == 0x90C226
@@ -193,7 +193,7 @@ def walk(w):
 
 walk(pop)
 check("Effects offers the effect schemes (S3-11)",
-      all(any(t.startswith(n) for t in labels) for n in ("Office", "Subtle Solids", "Glossy", "Milk Glass", "Extreme Shadow")), labels)
+      all(any(t.startswith(n) for t in labels) for n in ("Standard", "Subtle Solids", "Glossy", "Milk Glass", "Extreme Shadow")), labels)
 gl = [r for r in pop.rows if r.get_name() == "effects:Glossy"]
 check("Glossy is in the gallery", gl)
 if gl:
@@ -202,13 +202,13 @@ if gl:
           b().theme_info())
     pop = T.effects_menu(win)
 pop.rows[0].clicked()
-check("picking Office keeps colours and fonts", b().theme_info()["colors_name"] == "My Colors" and b().theme_info()["effects_name"] == "Office")
+check("picking Standard keeps colours and fonts", b().theme_info()["colors_name"] == "My Colors" and b().theme_info()["effects_name"] in ("Standard", "Office"), b().theme_info())
 
 # ---- Save Current Theme / Browse for Themes
 path = T.save_current(win, os.path.join(win._theme_dir, "Document Themes", "Mine.thmx"))
 check("Save Current Theme writes a theme file", path and os.path.getsize(path) > 500)
 info_saved = b().theme_info()
-b().apply_theme("Office Theme")
+b().apply_theme("Basic")
 T.changed(win)
 check("(back to the default)", b().theme_info()["colors"][4] == 0x4472C4)
 pop = T.themes_menu(win)
@@ -221,7 +221,7 @@ check("Browse for Themes uses a theme file", info["colors"] == info_saved["color
 other = os.path.join(tmp, "other.xlsx")
 win.book.apply_theme("Ion")
 win.save_to(other)
-win.book.apply_theme("Office Theme")
+win.book.apply_theme("Basic")
 T.changed(win)
 T.browse(win, other)
 check("or another workbook's theme", b().theme_info()["name"] == "Ion")

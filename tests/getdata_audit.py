@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): SH-25 Get Data from local sources — From Text/CSV,
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): SH-25 Get Data from local sources — From Text/CSV,
 # From Workbook and From Folder into tables; Refresh and Refresh All read the sources again; the
 # queries travel with the file; web, database and the Power Query editor say they aren't available.
 import os
@@ -28,8 +28,8 @@ def pump(t=0.05):
         time.sleep(0.005)
 
 
-from folio_sheets import getdata_ui as G  # noqa: E402
-from folio_sheets.core import Book  # noqa: E402
+from bpss_sheet import getdata_ui as G  # noqa: E402
+from bpss_sheet.core import Book  # noqa: E402
 
 INFO = []
 win.dialogs.info = lambda text, title="": INFO.append((title, text))

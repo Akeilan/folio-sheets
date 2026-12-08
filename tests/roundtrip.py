@@ -10,7 +10,7 @@ import zipfile
 
 
 def load(d):
-    spec = importlib.util.spec_from_file_location("folio_sheets_core", d + "/folio_sheets_core.so")
+    spec = importlib.util.spec_from_file_location("bpss_sheet_core", d + "/bpss_sheet_core.so")
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     return m

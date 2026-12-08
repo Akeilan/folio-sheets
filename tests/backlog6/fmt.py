@@ -1,6 +1,6 @@
 import sys
 sys.path.insert(0, sys.argv[1])
-import folio_sheets_core as core
+import bpss_sheet_core as core
 b = core.Book.open(sys.argv[2]); S = 0
 F = [
 (1234.567,"General","1234.567"),(0.30000000000000004,"General","0.3"),(123456789012,"General","123456789012"),(1e-10,"General","1E-10"),

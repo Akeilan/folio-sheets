@@ -1,4 +1,4 @@
-module folio_sheets_core
+module bpss_sheet_core
 class Book:
     __new__($type, *args, **kwargs)  # Create and return a new object.  See help(type) for accurate signature.
     active_sheet

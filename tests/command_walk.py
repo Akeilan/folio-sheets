@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): every command the ribbon knows, on a
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): every command the ribbon knows, on a
 # small workbook with a few selections, with every dialog answered (OK, then Cancel).
 # Nothing may raise; undo must walk all the way back.
 import os
@@ -8,7 +8,7 @@ import traceback
 
 from gi.repository import Gtk
 
-from folio_sheets import commands
+from bpss_sheet import commands
 
 ERRORS = []
 _hook = sys.excepthook

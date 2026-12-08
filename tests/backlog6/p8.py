@@ -1,6 +1,6 @@
 import sys, zipfile, xml.etree.ElementTree as E
 sys.path.insert(0, sys.argv[1])
-import folio_sheets_core as core
+import bpss_sheet_core as core
 b = core.Book.open(sys.argv[2])
 vals = ["a\x00b", "bell\x07", "vt\x0bx", "esc\x1b[0m", "ok\ttab", "nl\nx", "cr\rx", "_x0041_ literal", "fffe￾", "ffff￿", "lone \ud800" if False else "emoji 😀", "<&>\"'", "]]>", "  lead and trail  ", "a b", "\x7f del", "\x85 nel"]
 for i, v in enumerate(vals):

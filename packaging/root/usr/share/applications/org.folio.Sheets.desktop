@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Folio Sheet
-Comment=Folio Sheets is now Folio Sheet; kept so file-type defaults and pinned launchers made before the rename keep working
-Exec=folio-sheet %F
-Icon=folio-sheet
-Terminal=false
-NoDisplay=true

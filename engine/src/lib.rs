@@ -1,4 +1,4 @@
-//! Folio Sheets engine: workbook model, formulas, number formats, .xlsx files and drawing.
+//! Spreadsheet engine: workbook model, formulas, number formats, .xlsx files and drawing.
 pub mod cellref;
 pub mod dates;
 pub mod deflate;

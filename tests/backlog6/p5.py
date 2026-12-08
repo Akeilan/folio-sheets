@@ -1,6 +1,6 @@
 import sys, zipfile, re
 sys.path.insert(0, sys.argv[1])
-import folio_sheets_core as core
+import bpss_sheet_core as core
 b = core.Book.open("/tmp/b6/rt_in.xlsx")
 for i, o in enumerate(b.objects(3)):
     sp = b.chart_spec(3, i)

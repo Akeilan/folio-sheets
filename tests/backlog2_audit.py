@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): the Backlog 2 commands — copied sheets, the
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): the Backlog 2 commands — copied sheets, the
 # Formulas tab's function menus, Advanced Filter, Consolidate, the Review tools, Custom Views,
 # Background, objects (Selection Pane, Align, Group, Rotate) and more.
 import os
@@ -99,7 +99,7 @@ rel = [(r, b.input(0, r, 1)) for r in range(6) if b.input(0, r, 1).startswith("=
 check("copy: relative formula kept", rel and b.input(i, rel[0][0], 1) == rel[0][1], rel)
 p = os.path.join(TMP, "copy.xlsx")
 win.save_to(p) if hasattr(win, "save_to") else b.save(p)
-from folio_sheets.core import Book  # noqa: E402
+from bpss_sheet.core import Book  # noqa: E402
 bb = Book.open(p)
 check("copy: saved and read back", bb.sheet_count == n0 + 1 and bb.input(i, 3, 0) == b.input(i, 3, 0) != ""
       and len(bb.tables(i)) == 1 and bb.tables(i)[0]["name"] != bb.tables(0)[0]["name"])
@@ -125,7 +125,7 @@ for key in ("themes", "theme-colors", "theme-fonts", "theme-effects", "get-data"
         win.last_menu.popdown()
 
 # ---------------------------------------------------------------- S2-07 review tools
-from folio_sheets import review_ui, objects_ui, protect_ui  # noqa: E402
+from bpss_sheet import review_ui, objects_ui, protect_ui  # noqa: E402
 win.run("insert-sheet")
 pump()
 S = g.sheet
@@ -274,7 +274,7 @@ check("hide ink toggles", win.hide_ink)
 win.run("hide-ink")
 
 # ---------------------------------------------------------------- S2-02 Advanced Filter, Consolidate
-from folio_sheets import data2_ui  # noqa: E402
+from bpss_sheet import data2_ui  # noqa: E402
 win.run("insert-sheet")
 pump()
 S = g.sheet
@@ -348,7 +348,7 @@ win.run("consolidate")
 check("consolidate dialog: max", b.value(S, 62, 11) == 5, [b.input(S, 60 + k, 11) for k in range(4)])
 
 # ---------------------------------------------------------------- S2-09 view extras, S2-08 Copy as Picture
-from folio_sheets import views_ui  # noqa: E402
+from bpss_sheet import views_ui  # noqa: E402
 S = g.sheet
 g.state(S).zoom = 1.5
 b.set_rows_hidden(S, 3, 4, True)
@@ -421,7 +421,7 @@ pic = views_ui.copy_as_picture(win)
 check("copy as picture: a PNG of the cells", pic and os.path.getsize(pic) > 100 and views_ui.HISTORY and views_ui.HISTORY[0].picture)
 
 # ---------------------------------------------------------------- S2-04 Page Layout view and ruler
-from folio_sheets import pagelayout_ui  # noqa: E402
+from bpss_sheet import pagelayout_ui  # noqa: E402
 S = g.sheet
 win.run("view-page-layout")
 pump(0.2)
@@ -455,8 +455,8 @@ check("page layout: scrolls to a cell on a later page", r2 and 0 <= r2[1] < g.ar
 win.run("view-normal")
 check("page layout: back to normal", g.state(S).view_mode == "normal")
 
-# ---------------------------------------------------------------- S2-08 SmartArt, Signature Line, Object
-from folio_sheets import insert_extras  # noqa: E402
+# ---------------------------------------------------------------- S2-08 Diagram, Signature Line, Object
+from bpss_sheet import insert_extras  # noqa: E402
 S = g.sheet
 n0 = len(b.objects(S))
 for lay in ("list", "process", "cycle", "hierarchy", "relationship", "matrix", "pyramid"):
@@ -523,7 +523,7 @@ li = insert_extras.insert_object(win, fp, link=True)
 check("object: linked", insert_extras.object_file(win, li)[2] == os.path.abspath(fp))
 
 # ---------------------------------------------------------------- S2-03 chart types
-from folio_sheets import chartex_ui  # noqa: E402
+from bpss_sheet import chartex_ui  # noqa: E402
 win.run("insert-sheet")
 pump()
 S = g.sheet
@@ -604,7 +604,7 @@ check("chart parts: radarChart, stockChart with hiLowLines, surfaceChart", "<c:r
       and "<c:hiLowLines>" in xs and "<c:surfaceChart>" in xs and "<c:serAx>" in xs)
 
 # ---------------------------------------------------------------- S2-11 Data Model
-from folio_sheets import model_ui, pivot_ui  # noqa: E402
+from bpss_sheet import model_ui, pivot_ui  # noqa: E402
 win.run("insert-sheet")
 pump()
 S = g.sheet
@@ -651,7 +651,7 @@ def pv(d):
 DIALOG.append(pv)
 win.run("pivot-table")
 i = pivot_ui.current(win)
-check("data model: a PivotTable from it", i is not None)
+check("data model: a Pivot Table from it", i is not None)
 if i is not None:
     p = b.pivot(i)
     names = [f["name"] for f in p["fields"]]

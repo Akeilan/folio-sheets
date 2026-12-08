@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): S-08 — light or dark as the desktop is set.
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): S-08 — light or dark as the desktop is set.
 # Excel-like dark mode: ribbon, headers, formula bar, sheet tabs and panes go dark; cells keep
 # their own colours. Switching happens while running.
 import os
@@ -27,7 +27,7 @@ def pump(t=0.05):
         time.sleep(0.005)
 
 
-from folio_sheets import appearance, icons  # noqa: E402
+from bpss_sheet import appearance, icons  # noqa: E402
 
 win.resize(1280, 800)
 Gtk.Settings.get_default().set_property("gtk-theme-name", "Adwaita")
@@ -92,7 +92,7 @@ check("light: headers light", lum(header_px(pb)) > 200, header_px(pb))
 check("light: cells white", cell_px(pb) == (255, 255, 255), cell_px(pb))
 print("icons registered:", len(icons._images), sum(1 for i in icons._images if i.get_mapped()))
 some_icon = next((img for img in list(icons._images) if img.get_mapped()
-                  and os.path.exists(os.path.join(icons.OWN, img._folio_icon[0].replace(".uno:", "").lower() + ".svg"))), None)
+                  and os.path.exists(os.path.join(icons.OWN, img._bpss_icon[0].replace(".uno:", "").lower() + ".svg"))), None)
 before = some_icon.get_pixbuf().get_pixels() if some_icon else None
 
 appearance.set_dark(True)
@@ -102,7 +102,7 @@ check("dark: GTK's own widgets go dark", Gtk.Settings.get_default().get_property
 check("dark: ribbon dark", lum(px(pb, *at(ribbon, 0.995, 0.5))) < 70, px(pb, *at(ribbon, 0.995, 0.5)))
 check("dark: column and row headers dark", lum(header_px(pb)) < 70, header_px(pb))
 check("dark: the cells keep their colours (white)", cell_px(pb) == (255, 255, 255), cell_px(pb))
-print("icon:", some_icon and some_icon._folio_icon, before is not None and len(before), some_icon and len(some_icon.get_pixbuf().get_pixels()))
+print("icon:", some_icon and some_icon._bpss_icon, before is not None and len(before), some_icon and len(some_icon.get_pixbuf().get_pixels()))
 check("dark: icons redrawn in light ink", some_icon is not None and some_icon.get_pixbuf().get_pixels() != before)
 fb = getattr(win, "formula_bar", None)
 if fb is not None:
@@ -129,11 +129,11 @@ check("back to light: headers light", lum(header_px(pb)) > 200, header_px(pb))
 check("back to light: ribbon light", lum(px(pb, *at(ribbon, 0.995, 0.5))) > 200)
 check("back to light: icons as before", some_icon is not None and some_icon.get_pixbuf().get_pixels() == before)
 
-os.environ["FOLIO_THEME"] = "dark"
-check("FOLIO_THEME=dark is read as dark", appearance.system_prefers_dark())
-os.environ["FOLIO_THEME"] = "light"
-check("FOLIO_THEME=light is read as light", not appearance.system_prefers_dark())
-del os.environ["FOLIO_THEME"]
+os.environ["BPSS_THEME"] = "dark"
+check("BPSS_THEME=dark is read as dark", appearance.system_prefers_dark())
+os.environ["BPSS_THEME"] = "light"
+check("BPSS_THEME=light is read as light", not appearance.system_prefers_dark())
+del os.environ["BPSS_THEME"]
 appearance.set_dark(start_dark)
 
 print("ERRORS IN CALLBACKS: %d" % len(ERRORS))

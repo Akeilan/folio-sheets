@@ -1,6 +1,6 @@
 import sys
 sys.path.insert(0, sys.argv[1])
-import folio_sheets_core as core
+import bpss_sheet_core as core
 b = core.Book.open(sys.argv[2]); S = 0
 def v(f):
     b.set_input(S, 7, 7, "=" + f); return b.value(S, 7, 7)

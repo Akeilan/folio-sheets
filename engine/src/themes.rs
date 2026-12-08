@@ -13,9 +13,9 @@ pub const SLOTS: [&str; 12] = ["dk1", "lt1", "dk2", "lt2", "accent1", "accent2",
 
 /// The colour sets of Page Layout › Colors.
 pub const COLOR_SETS: &[(&str, Scheme)] = &[
-    ("Office", [0x000000, 0xFFFFFF, 0x44546A, 0xE7E6E6, 0x4472C4, 0xED7D31, 0xA5A5A5, 0xFFC000, 0x5B9BD5, 0x70AD47, 0x0563C1, 0x954F72]),
-    ("Office 2023", [0x000000, 0xFFFFFF, 0x0E2841, 0xE8E8E8, 0x156082, 0xE97132, 0x196B24, 0x0F9ED5, 0xA02B93, 0x4EA72E, 0x467886, 0x96607D]),
-    ("Office 2007 - 2010", [0x000000, 0xFFFFFF, 0x1F497D, 0xEEECE1, 0x4F81BD, 0xC0504D, 0x9BBB59, 0x8064A2, 0x4BACC6, 0xF79646, 0x0000FF, 0x800080]),
+    ("Standard", [0x000000, 0xFFFFFF, 0x44546A, 0xE7E6E6, 0x4472C4, 0xED7D31, 0xA5A5A5, 0xFFC000, 0x5B9BD5, 0x70AD47, 0x0563C1, 0x954F72]),
+    ("Modern", [0x000000, 0xFFFFFF, 0x0E2841, 0xE8E8E8, 0x156082, 0xE97132, 0x196B24, 0x0F9ED5, 0xA02B93, 0x4EA72E, 0x467886, 0x96607D]),
+    ("Classic", [0x000000, 0xFFFFFF, 0x1F497D, 0xEEECE1, 0x4F81BD, 0xC0504D, 0x9BBB59, 0x8064A2, 0x4BACC6, 0xF79646, 0x0000FF, 0x800080]),
     ("Grayscale", [0x000000, 0xFFFFFF, 0x000000, 0xF8F8F8, 0xDDDDDD, 0xB2B2B2, 0x969696, 0x808080, 0x5F5F5F, 0x4D4D4D, 0x5F5F5F, 0x919191]),
     ("Blue Warm", [0x000000, 0xFFFFFF, 0x242852, 0xACCBF9, 0x4A66AC, 0x629DD1, 0x297FD5, 0x7F8FA9, 0x5AA2AE, 0x9D90A0, 0x9454C3, 0x3EBBF0]),
     ("Blue", [0x000000, 0xFFFFFF, 0x17406D, 0xDBEFF9, 0x0F6FC6, 0x009DD9, 0x0BD0D9, 0x10CF9B, 0x7CCA62, 0xA5C249, 0xF49100, 0x85DFD0]),
@@ -41,9 +41,9 @@ pub const COLOR_SETS: &[(&str, Scheme)] = &[
 
 /// The font sets of Page Layout › Fonts: (name, headings, body).
 pub const FONT_SETS: &[(&str, &str, &str)] = &[
-    ("Office", "Calibri Light", "Calibri"),
-    ("Office 2023", "Aptos Display", "Aptos"),
-    ("Office 2007 - 2010", "Cambria", "Calibri"),
+    ("Standard", "Calibri Light", "Calibri"),
+    ("Modern", "Aptos Display", "Aptos"),
+    ("Classic", "Cambria", "Calibri"),
     ("Calibri", "Calibri", "Calibri"),
     ("Arial", "Arial", "Arial"),
     ("Corbel", "Corbel", "Corbel"),
@@ -63,9 +63,9 @@ pub const FONT_SETS: &[(&str, &str, &str)] = &[
 
 /// The ready-made themes of Page Layout › Themes: (name, colours name, colours, fonts name, headings, body).
 pub const THEMES: &[(&str, &str, Scheme, &str, &str, &str)] = &[
-    ("Office Theme", "Office", COLOR_SETS[0].1, "Office", "Calibri Light", "Calibri"),
-    ("Office 2023 Theme", "Office 2023", COLOR_SETS[1].1, "Office 2023", "Aptos Display", "Aptos"),
-    ("Office 2007 - 2010 Theme", "Office 2007 - 2010", COLOR_SETS[2].1, "Office 2007 - 2010", "Cambria", "Calibri"),
+    ("Basic", "Standard", COLOR_SETS[0].1, "Standard", "Calibri Light", "Calibri"),
+    ("Modern", "Modern", COLOR_SETS[1].1, "Modern", "Aptos Display", "Aptos"),
+    ("Classic", "Classic", COLOR_SETS[2].1, "Classic", "Cambria", "Calibri"),
     ("Facet", "Facet", [0x000000, 0xFFFFFF, 0x2C3C43, 0xEBEBEB, 0x90C226, 0x54A021, 0xE6B91E, 0xE76618, 0xC42F1A, 0x918655, 0x99CA3C, 0xB9D181],
      "Facet", "Trebuchet MS", "Trebuchet MS"),
     ("Integral", "Integral", COLOR_SETS[6].1, "Integral", "Tw Cen MT Condensed", "Tw Cen MT"),
@@ -78,7 +78,7 @@ pub const THEMES: &[(&str, &str, Scheme, &str, &str, &str)] = &[
 
 /// The effect scheme of the default theme (subtle fills, thin lines, one soft shadow).
 const FMT_SCHEME: &str = concat!(
-    "<a:fmtScheme name=\"Office\"><a:fillStyleLst><a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill>",
+    "<a:fmtScheme name=\"Standard\"><a:fillStyleLst><a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill>",
     "<a:gradFill rotWithShape=\"1\"><a:gsLst><a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:lumMod val=\"110000\"/><a:satMod val=\"105000\"/><a:tint val=\"67000\"/></a:schemeClr></a:gs>",
     "<a:gs pos=\"50000\"><a:schemeClr val=\"phClr\"><a:lumMod val=\"105000\"/><a:satMod val=\"103000\"/><a:tint val=\"73000\"/></a:schemeClr></a:gs>",
     "<a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:lumMod val=\"105000\"/><a:satMod val=\"109000\"/><a:tint val=\"81000\"/></a:schemeClr></a:gs></a:gsLst><a:lin ang=\"5400000\" scaled=\"0\"/></a:gradFill>",
@@ -320,7 +320,7 @@ mod tests {
     fn themes_build_read_and_change() {
         let d = default_theme_xml();
         let i = info(&d).unwrap();
-        assert_eq!(i.name, "Office Theme");
+        assert_eq!(i.name, "Basic");
         assert_eq!(i.colors[4], 0x4472C4);
         assert_eq!((i.major.as_str(), i.minor.as_str()), ("Calibri Light", "Calibri"));
         let x = with_colors(&d, "Green", &COLOR_SETS[8].1).unwrap();

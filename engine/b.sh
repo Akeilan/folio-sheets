@@ -6,7 +6,7 @@ if [ -n "${HTTPS_PROXY:-${https_proxy:-}}" ]; then
   printf "export https_proxy='%s'\nexport HTTPS_PROXY='%s'\nexport no_proxy='%s'\n" "$p" "$p" "${no_proxy:-${NO_PROXY:-localhost,127.0.0.1}}" > /srv/jammy/root/proxyenv.sh
 fi
 mkdir -p /srv/jammy/src/fse
-rm -rf /srv/jammy/src/fse/src; cp -r /home/claude/folio-sheets/engine/src /srv/jammy/src/fse/
-rm -rf /srv/jammy/src/fse/testdata; cp -r /home/claude/folio-sheets/engine/testdata /srv/jammy/src/fse/; rm -rf /srv/jammy/src/fse/data; cp -r /home/claude/folio-sheets/engine/data /srv/jammy/src/fse/; cp /home/claude/folio-sheets/engine/Cargo.toml /home/claude/folio-sheets/engine/build.rs /srv/jammy/src/fse/
+rm -rf /srv/jammy/src/fse/src; cp -r /home/claude/bpss-sheet/engine/src /srv/jammy/src/fse/
+rm -rf /srv/jammy/src/fse/testdata; cp -r /home/claude/bpss-sheet/engine/testdata /srv/jammy/src/fse/; rm -rf /srv/jammy/src/fse/data; cp -r /home/claude/bpss-sheet/engine/data /srv/jammy/src/fse/; cp /home/claude/bpss-sheet/engine/Cargo.toml /home/claude/bpss-sheet/engine/build.rs /srv/jammy/src/fse/
 cd /
 chroot /srv/jammy bash -c ". /root/cargoenv.sh; cd /src/fse && cargo $* 2>&1"

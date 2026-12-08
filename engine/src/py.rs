@@ -1,4 +1,4 @@
-//! The Python module: folio_sheets_core.Book and helper functions.
+//! The Python module: bpss_sheet_core.Book and helper functions.
 
 use crate::book::Book;
 use crate::book_fmt::{spec, StyleOp};
@@ -485,7 +485,7 @@ fn paste_opts(d: Option<&Bound<'_, PyDict>>) -> PyResult<crate::book_clip::Paste
     Ok(o)
 }
 
-#[pyclass(unsendable, name = "Book", module = "folio_sheets_core")]
+#[pyclass(unsendable, name = "Book", module = "bpss_sheet_core")]
 pub struct PyBook {
     pub b: Book,
 }
@@ -3017,7 +3017,7 @@ fn ref_spans(text: &str) -> Vec<(usize, usize, Option<String>, u32, u32, u32, u3
 }
 
 #[pymodule]
-fn folio_sheets_core(m: &Bound<'_, PyModule>) -> PyResult<()> {
+fn bpss_sheet_core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<PyBook>()?;
     m.add_function(wrap_pyfunction!(check_formula, m)?)?;
     m.add_function(wrap_pyfunction!(draw_cf_icon, m)?)?;
@@ -3031,7 +3031,7 @@ fn folio_sheets_core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(ref_spans, m)?)?;
     m.add("MAX_ROWS", MAX_ROWS)?;
     m.add("MAX_COLS", MAX_COLS)?;
-    m.add("ENGINE", "folio-sheets-engine-2")?;
+    m.add("ENGINE", "bpss-sheet-engine-2")?;
     Ok(())
 }
 

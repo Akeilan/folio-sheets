@@ -1,6 +1,6 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): SH-20 slicers, timelines and PivotCharts — Insert
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): SH-20 slicers, timelines and Pivot Charts — Insert
 # Slicer / Insert Timeline, clicking items and periods on the sheet, Clear Filter, the Slicer and
-# Timeline tabs, Report Connections, Slicer Settings, PivotCharts that follow their PivotTable,
+# Timeline tabs, Report Connections, Slicer Settings, Pivot Charts that follow their Pivot Table,
 # saving and opening.
 import os
 import sys
@@ -30,9 +30,9 @@ def pump(t=0.05):
         time.sleep(0.005)
 
 
-from folio_sheets.core import Book  # noqa: E402
-from folio_sheets import pivot_ui as P  # noqa: E402
-from folio_sheets import slicer_ui as S  # noqa: E402
+from bpss_sheet.core import Book  # noqa: E402
+from bpss_sheet import pivot_ui as P  # noqa: E402
+from bpss_sheet import slicer_ui as S  # noqa: E402
 
 INFO = []
 win.dialogs.info = lambda text, title="": INFO.append((title, text))
@@ -70,7 +70,7 @@ g.set_sheet(0)
 g.select_cell(1, 0)
 win.on_selection_changed()
 
-# a PivotTable: Region down the rows, Sales summed
+# a Pivot Table: Region down the rows, Sales summed
 d = P.CreateDialog(win)
 d.apply()
 d.d.destroy()
@@ -84,10 +84,10 @@ g.select_cell(3, 0)
 win.on_selection_changed()
 pump(0.1)
 total = lambda: tx(PS, [r for r in range(2, 12) if tx(PS, r, 0) == "Grand Total"][0], 1)  # noqa: E731
-check("the PivotTable totals everything", total() == "150", total())
+check("the Pivot Table totals everything", total() == "150", total())
 
 # ---- the ribbon
-an = win.ribbon.tab_by_name("PivotTable Analyze")
+an = win.ribbon.tab_by_name("Pivot Table Analyze")
 check("Analyze has Insert Slicer, Insert Timeline, Filter Connections", an is not None)
 check("the Slicer tab is hidden until a slicer is selected", not win.ribbon.tab_by_name("Slicer").button.get_visible())
 
@@ -121,7 +121,7 @@ check("the items are on the sheet", pt is not None)
 g.on_press(g.area, Ev(*pt))
 pump(0.1)
 check("a click shows only that item", b().slicer_items(PS, SI) == [("East", True), ("North", False), ("West", False)], b().slicer_items(PS, SI))
-check("and the PivotTable follows", total() == "40", total())
+check("and the Pivot Table follows", total() == "40", total())
 pt = item_point(SI, 2)
 g.on_press(g.area, Ev(pt[0], pt[1], Gdk.ModifierType.CONTROL_MASK))
 pump(0.1)
@@ -183,7 +183,7 @@ check("Time Level: years", [x[0] for x in b().timeline_periods(PS, TI)] == ["202
 S.clear(win, TI)
 check("Clear Filter on the timeline", b().slicer_info(PS, TI)["span"] is None and total() == "150", total())
 
-# ---- a second PivotTable on the same data
+# ---- a second Pivot Table on the same data
 DS = [k for k in range(b().sheet_count) if b().sheet_info(k)["name"] == "Sheet1"][0]
 q2 = b().create_pivot(DS, (0, 0, 5, 2), PS, (20, 0))
 q = b().pivot(q2)
@@ -191,11 +191,11 @@ q["rows"] = [0]
 q["values"] = [{"field": 2, "agg": "sum", "name": "Sum of Sales", "show": "normal"}]
 b().set_pivot(q2, q)
 
-# ---- Report Connections: one slicer filters both PivotTables
+# ---- Report Connections: one slicer filters both Pivot Tables
 g.sel_objects = [SI]
 win.on_object_selection()
 cd = S.ConnectionsDialog(win, SI)
-check("Report Connections lists the PivotTables on the same data", len(cd.checks) == 2, [c.get_label() for c in cd.checks])
+check("Report Connections lists the Pivot Tables on the same data", len(cd.checks) == 2, [c.get_label() for c in cd.checks])
 for c in cd.checks:
     c.set_active(True)
 cd.apply()
@@ -207,17 +207,17 @@ other = [tx(PS, r, 1) for r in range(20, 30) if tx(PS, r, 0) == "Grand Total"]
 check("a click filters both", total() == "40" and other == ["40"], (total(), other, b().slicer_info(PS, SI), b().slicer_items(PS, SI), pt, b().pivot(1)["name"], INFO[-2:]))
 S.clear(win, SI)
 
-# ---- PivotChart
+# ---- Pivot Chart
 g.sel_objects = []
 g.select_cell(3, 0)
 win.on_selection_changed()
 win.run("pivot-chart")
 pump(0.1)
 ci = [k for k, o in enumerate(b().objects(PS)) if o["kind"] == "chart"]
-check("PivotChart inserts a chart of the PivotTable", len(ci) == 1 and b().chart_pivot(PS, ci[0]) == b().pivot(0)["name"], ci)
+check("Pivot Chart inserts a chart of the Pivot Table", len(ci) == 1 and b().chart_pivot(PS, ci[0]) == b().pivot(0)["name"], ci)
 CI = ci[0]
 spec = b().chart_spec(PS, CI)
-check("its series are the PivotTable's values, without the grand total", len(spec["series"]) == 1 and spec["series"][0]["val"].endswith("$B$6"), spec["series"])
+check("its series are the Pivot Table's values, without the grand total", len(spec["series"]) == 1 and spec["series"][0]["val"].endswith("$B$6"), spec["series"])
 g.sel_objects = [SI]
 pt = item_point(SI, 0)
 g.on_press(g.area, Ev(*pt))
@@ -230,7 +230,7 @@ g.sel_objects = []
 g.select_cell(0, 10)
 win.on_selection_changed()
 win.run("pivot-chart")
-check("outside a PivotTable it says what to do", INFO and "PivotTable" in INFO[-1][1], INFO)
+check("outside a Pivot Table it says what to do", INFO and "Pivot Table" in INFO[-1][1], INFO)
 
 # ---- the context menu
 items = []
@@ -255,12 +255,12 @@ wb = z.read("xl/workbook.xml").decode()
 check("the workbook lists the caches and their names", "x14:slicerCaches" in wb and "Slicer_Region" in wb and "x15:timelineCacheRefs" in wb)
 again = Book.open(xfile)
 kinds = [o["kind"] for o in again.objects(PS)]
-check("opened: slicer, timeline and PivotChart come back", sorted(kinds) == ["chart", "slicer", "timeline"], kinds)
+check("opened: slicer, timeline and Pivot Chart come back", sorted(kinds) == ["chart", "slicer", "timeline"], kinds)
 k = kinds.index("slicer")
 check("with the slicer's choice and settings", [on for _t, on in again.slicer_items(PS, k)] == [False, False, True]
       and again.slicer_info(PS, k)["caption"] == "Where" and again.slicer_info(PS, k)["columns"] == 2
       and len(again.slicer_info(PS, k)["pivots"]) == 2, (again.slicer_items(PS, k), again.slicer_info(PS, k)))
-check("the PivotChart still plots its PivotTable", again.chart_pivot(PS, kinds.index("chart")) == "PivotTable1")
+check("the Pivot Chart still plots its Pivot Table", again.chart_pivot(PS, kinds.index("chart")) == "PivotTable1")
 
 print("ERRORS IN CALLBACKS: %d" % len(ERRORS))
 for e in ERRORS[:5]:

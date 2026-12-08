@@ -1,7 +1,7 @@
-# Round trip: a workbook openpyxl writes -> Folio Sheet opens and saves -> openpyxl reads both and compares.
+# Round trip: a workbook openpyxl writes -> Spreadsheet opens and saves -> openpyxl reads both and compares.
 import sys, datetime
 sys.path.insert(0, sys.argv[1])
-import folio_sheets_core as core
+import bpss_sheet_core as core
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Border, Side, Alignment, Protection, GradientFill
 from openpyxl.comments import Comment

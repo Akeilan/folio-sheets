@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): Spelling (Hunspell) and the Thesaurus (MyThes),
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): Spelling (Hunspell) and the Thesaurus (MyThes),
 # offline: the dialog's buttons, the scope, the user's word list.
 import os
 import sys
@@ -49,7 +49,7 @@ Gtk.MessageDialog.run = fake_run
 os.environ["XDG_CONFIG_HOME"] = tempfile.mkdtemp()
 GLib.get_user_config_dir = lambda: os.environ["XDG_CONFIG_HOME"]
 
-from folio_sheets import proofing as P  # noqa: E402
+from bpss_sheet import proofing as P  # noqa: E402
 
 dicts = P.dictionaries()
 check("an installed dictionary is found", "en_US" in dicts, list(dicts))
@@ -66,7 +66,7 @@ S = 0
 b.set_input(S, 0, 0, "Teh quick brown fox")
 b.set_input(S, 1, 0, "Teh end")
 b.set_input(S, 2, 0, "=1+1")
-b.set_input(S, 3, 0, "Folio is gr8")
+b.set_input(S, 3, 0, "Testing is gr8")
 b.set_input(S, 4, 0, "a recieve b")
 b.set_input(S, 5, 0, "zzyzxq")
 
@@ -96,7 +96,7 @@ check("the first word not in the dictionary is offered", seen.get("w") == "Teh" 
 check("Change All changes it everywhere", b.input(S, 0, 0) == "The quick brown fox" and b.input(S, 1, 0) == "The end",
       (b.input(S, 0, 0), b.input(S, 1, 0)))
 check("Change takes the suggestion", b.input(S, 4, 0) == "a receive b")
-check("formulas and words with numbers aren't checked", b.input(S, 2, 0) == "=1+1" and b.input(S, 3, 0) == "Folio is gr8")
+check("formulas and words with numbers aren't checked", b.input(S, 2, 0) == "=1+1" and b.input(S, 3, 0) == "Testing is gr8")
 check("it ends with the sheet done", SEEN[-1][1] == "The spelling check is complete for the entire sheet.", SEEN[-1])
 words = open(P.user_words_path()).read()
 check("Add to Dictionary keeps the word", "zzyzxq" in words)

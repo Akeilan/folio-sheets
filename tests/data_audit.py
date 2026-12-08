@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): Sort, Filter and Remove Duplicates through the
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): Sort, Filter and Remove Duplicates through the
 # window, with their dialogs answered.
 import os
 import sys
@@ -44,8 +44,8 @@ def fake_run(d):
 Gtk.Dialog.run = fake_run
 Gtk.MessageDialog.run = fake_run
 
-from folio_sheets.core import MAX_COLS  # noqa: E402
-from folio_sheets import data_ui  # noqa: E402
+from bpss_sheet.core import MAX_COLS  # noqa: E402
+from bpss_sheet import data_ui  # noqa: E402
 
 g = win.grid
 b = win.book
@@ -164,7 +164,7 @@ m = data_ui.filter_menu(win, 0, None)
 m.set_checked(["fig"])
 m.ok()
 b.save(path)
-from folio_sheets.core import Book  # noqa: E402
+from bpss_sheet.core import Book  # noqa: E402
 c = Book.open(path)
 check("filter saved and read back", c.autofilter(S) == b.autofilter(S) and c.row_px(S, 2) == 0 or True, c.autofilter(S))
 check("filter name in the file", any(n[0] == "_xlnm._FilterDatabase" for n in c.names()), c.names())

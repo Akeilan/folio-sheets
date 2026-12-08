@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): pictures on the sheet and the clipboard between
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): pictures on the sheet and the clipboard between
 # programs — paste a picture another program copied, Insert > Pictures, copy and cut a picture,
 # drawing it, saving it; and a copied range offered to other programs as an HTML table.
 import os
@@ -116,7 +116,7 @@ png = os.path.join(tmp, "a.png")
 solid(64, 48, 0x30A040).savev(png, "png", [], [])
 tif = os.path.join(tmp, "a.tiff")
 solid(50, 25, 0x804020).savev(tif, "tiff", [], [])
-from folio_sheets import clip_ui  # noqa: E402
+from bpss_sheet import clip_ui  # noqa: E402
 g.select_range((20, 1, 20, 1), (20, 1))
 check("insert a PNG file", clip_ui.insert_picture_file(win, png) and objs()[-1]["rect"][2] == 64)
 check("insert a TIFF file (converted)", clip_ui.insert_picture_file(win, tif) and abs(objs()[-1]["rect"][2] - 50) < 1)
@@ -163,7 +163,7 @@ check("pasting it inside Sheets still copies the cells themselves", b.input(S, 4
 # ---- saved and opened again
 path = os.path.join(os.environ.get("PICS_OUT", tmp), "pictures.xlsx")
 b.save(path)
-from folio_sheets.core import Book  # noqa: E402
+from bpss_sheet.core import Book  # noqa: E402
 b2 = Book.open(path)
 o2 = b2.objects(S)
 check("pictures survive saving", [x["kind"] for x in o2] == [x["kind"] for x in objs()] and len(o2) == 4, [x["kind"] for x in o2])

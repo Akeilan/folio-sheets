@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): SH-20 What-If Analysis — Goal Seek, Data Table,
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): SH-20 What-If Analysis — Goal Seek, Data Table,
 # Scenario Manager (summary, merge), Solver (Simplex LP, GRG, integers, Answer Report), Forecast Sheet.
 import os
 import sys
@@ -28,8 +28,8 @@ def pump(t=0.05):
         time.sleep(0.005)
 
 
-from folio_sheets.core import Book  # noqa: E402
-from folio_sheets import whatif_ui as W  # noqa: E402
+from bpss_sheet.core import Book  # noqa: E402
+from bpss_sheet import whatif_ui as W  # noqa: E402
 
 INFO = []
 win.dialogs.info = lambda text, title="": INFO.append((title, text))

@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): Protect Sheet and Protect Workbook — the
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): Protect Sheet and Protect Workbook — the
 # dialogs and passwords, typing and formatting on locked and unlocked cells, hidden
 # formulas, the permissions, saving, and a walk over every command that must leave a
 # protected sheet's locked cells as they were.
@@ -55,8 +55,8 @@ Gtk.Dialog.run = fake_run
 Gtk.MessageDialog.run = fake_run
 Gtk.NativeDialog.run = lambda d: Gtk.ResponseType.CANCEL
 
-from folio_sheets import commands, protect_ui  # noqa: E402
-from folio_sheets.protect_ui import REFUSED, ProtectSheetDialog  # noqa: E402
+from bpss_sheet import commands, protect_ui  # noqa: E402
+from bpss_sheet.protect_ui import REFUSED, ProtectSheetDialog  # noqa: E402
 
 g = win.grid
 b = win.book
@@ -274,7 +274,7 @@ win.run("protect-sheet")
 path = os.path.join(tempfile.mkdtemp(), "prot.xlsx")
 ok = win.save_to(path)
 check("saved", ok, SEEN[-2:])
-from folio_sheets.core import Book  # noqa: E402
+from bpss_sheet.core import Book  # noqa: E402
 b2 = Book.open(path)
 pa, wa = b2.sheet_protection(S), b2.workbook_protection()
 check("sheet protection survives saving", pa and dict(pa).get("sheet") == "1")

@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): Data Validation through the window — the
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): Data Validation through the window — the
 # dialog, the check on entry (Stop, Warning, Information), the drop-down list, Alt+Down,
 # the input message, Circle Invalid Data, and paste.
 import os
@@ -47,7 +47,7 @@ def fake_run(d):
 Gtk.Dialog.run = fake_run
 Gtk.MessageDialog.run = fake_run
 
-from folio_sheets.validation_ui import ValidationDialog, bound_labels  # noqa: E402
+from bpss_sheet.validation_ui import ValidationDialog, bound_labels  # noqa: E402
 
 
 class Ev:
@@ -372,7 +372,7 @@ check("Paste Values leaves validation behind", b.dv_at(S, 0, 11) is None and b.i
 # ---- saved and opened again
 path = os.path.join(tempfile.mkdtemp(), "dv.xlsx")
 b.save(path)
-from folio_sheets.core import Book  # noqa: E402
+from bpss_sheet.core import Book  # noqa: E402
 b2 = Book.open(path)
 r2 = b2.dv_at(S, 1, 0)
 check("the rules survive saving", r2 is not None and r2["prompt_title"] == "Quantity" and r2["f2"] == "20", r2)

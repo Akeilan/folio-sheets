@@ -2,7 +2,7 @@
 # 1904 dates, theme colours with tint, unknown extensions, custom parts. Open, check, save, look again.
 import sys, zipfile, io, re
 sys.path.insert(0, sys.argv[1])
-import folio_sheets_core as core
+import bpss_sheet_core as core
 src = zipfile.ZipFile(sys.argv[2])
 parts = {n: src.read(n) for n in src.namelist()}
 ss = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -22,7 +22,7 @@ wbx = parts["xl/workbook.xml"].decode()
 wbx = re.sub(r"<workbookPr[^>]*/>", '<workbookPr date1904="1" codeName="ThisWorkbookX"/>', wbx) if "<workbookPr" in wbx else wbx.replace("<sheets>", '<workbookPr date1904="1"/><sheets>')
 parts["xl/workbook.xml"] = wbx.encode(); parts["xl/sharedStrings.xml"] = ss.encode()
 first = sorted(n for n in parts if n.startswith("xl/worksheets/sheet"))[0]; parts[first] = sheet.encode()
-parts["customXml/item1.xml"] = b'<?xml version="1.0"?><keep xmlns="urn:custom">me</keep>'; parts["docProps/custom.xml"] = b'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><property fmtid="{D5CDD505-2E9C-101B-9397-08002B2CF9AE}" pid="2" name="Project"><vt:lpwstr>Folio</vt:lpwstr></property></Properties>'
+parts["customXml/item1.xml"] = b'<?xml version="1.0"?><keep xmlns="urn:custom">me</keep>'; parts["docProps/custom.xml"] = b'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><property fmtid="{D5CDD505-2E9C-101B-9397-08002B2CF9AE}" pid="2" name="Project"><vt:lpwstr>Testing</vt:lpwstr></property></Properties>'
 ct = parts["[Content_Types].xml"].decode()
 if "sharedStrings" not in ct: ct = ct.replace("</Types>", '<Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/></Types>')
 ct = ct.replace("</Types>", '<Override PartName="/docProps/custom.xml" ContentType="application/vnd.openxmlformats-officedocument.custom-properties+xml"/><Default Extension="xml" ContentType="application/xml"/></Types>') if 'Extension="xml"' not in ct else ct.replace("</Types>", '<Override PartName="/docProps/custom.xml" ContentType="application/vnd.openxmlformats-officedocument.custom-properties+xml"/></Types>')

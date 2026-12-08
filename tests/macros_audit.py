@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): SH-24 macro-enabled workbooks. The macros stay in
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): SH-24 macro-enabled workbooks. The macros stay in
 # the file and are never run: the SECURITY WARNING bar, the Macro dialog (Alt+F8), saving as .xlsm
 # keeps them, saving as .xlsx asks first and leaves them out, Save As offers the macro types.
 import os
@@ -29,9 +29,9 @@ def pump(t=0.05):
         time.sleep(0.005)
 
 
-from folio_sheets import macros_ui  # noqa: E402
+from bpss_sheet import macros_ui  # noqa: E402
 
-HERE = os.path.dirname(os.path.abspath(os.environ.get("FOLIO_TEST_SCRIPT", "tests/macros_audit.py")))
+HERE = os.path.dirname(os.path.abspath(os.environ.get("BPSS_TEST_SCRIPT", "tests/macros_audit.py")))
 SRC = os.path.join(HERE, "data", "macros.xlsm")
 tmp = tempfile.mkdtemp()
 INFO = []

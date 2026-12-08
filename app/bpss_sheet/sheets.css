@@ -1,0 +1,55 @@
+/* Spreadsheet — the parts Word Processor doesn't have. */
+.bpss-formulabar {
+  background: #ffffff; border-bottom: 1px solid #d6d6d6; border-top: 1px solid #e6e6e6;
+  padding: 2px 4px; min-height: 26px;
+  font-family: "Segoe UI", "Noto Sans", "Open Sans", "Ubuntu", sans-serif; font-size: 9pt;
+}
+.bpss-namebox entry {
+  min-height: 22px; padding: 0 4px; border-radius: 0; border: 1px solid #c6c6c6; box-shadow: none;
+  background: #ffffff; font-size: 9pt;
+}
+.bpss-namebox button { min-height: 22px; padding: 0 2px; border-radius: 0; border: 1px solid #c6c6c6;
+  border-left: none; background: #ffffff; box-shadow: none; }
+.bpss-fbtn { min-width: 22px; min-height: 22px; padding: 0 4px; color: #444444; }
+.bpss-fbtn:disabled { color: #b0b0b0; }
+textview.bpss-formula, textview.bpss-formula text {
+  font-family: "Calibri", "Carlito", sans-serif; font-size: 11pt; background: #ffffff;
+}
+.bpss-formulabar scrolledwindow { border: 1px solid #c6c6c6; border-radius: 0; }
+
+.bpss-celleditor, .bpss-celleditor text { border: none; padding: 0; }
+
+.bpss-sheetbar { background: #f3f3f3; border-top: 1px solid #d6d6d6; min-height: 26px;
+  font-family: "Segoe UI", "Noto Sans", "Open Sans", "Ubuntu", sans-serif; font-size: 9pt; }
+.bpss-sheetbar scrollbar { min-height: 14px; }
+.bpss-tabnav, .bpss-tabadd { min-width: 22px; min-height: 22px; padding: 0 4px; color: #555555;
+  border-radius: 0; }
+.bpss-tabadd { font-size: 12pt; }
+button.bpss-sheettab {
+  background: transparent; border: none; border-radius: 0; box-shadow: none;
+  border-right: 1px solid #d0d0d0; padding: 2px 14px 0 14px; min-height: 22px; color: #333333;
+}
+button.bpss-sheettab:hover { background: #e6e6e6; }
+button.bpss-sheettab.active {
+  background: #ffffff; color: @accent_dark; font-weight: bold;
+  border-bottom: 2px solid @accent; box-shadow: 0 1px 2px alpha(#000000, 0.15);
+}
+
+.bpss-status-btn { min-width: 20px; min-height: 18px; padding: 0 3px; border-radius: 0; }
+.bpss-formulabar combobox, .bpss-formulabar combobox box, .bpss-formulabar combobox entry,
+.bpss-formulabar combobox button { min-height: 0; padding-top: 0; padding-bottom: 0; margin: 0; }
+.bpss-formulabar combobox entry { min-height: 22px; }
+.bpss-formulabar button.bpss-fbtn { min-height: 0; padding-top: 0; padding-bottom: 0; }
+.bpss-formulabar > button { min-height: 0; padding-top: 0; padding-bottom: 0; }
+
+/* function library menus and AutoComplete */
+button.bpss-fnitem { padding: 3px 12px; min-height: 0; }
+.bpss-aclist row { padding: 1px 2px; min-height: 0; }
+.bpss-popup { background: #ffffff; }
+.bpss-popup frame > border { border-color: #b8b8b8; }
+/* data validation: the input message beside the cell, and the drop-down list */
+.bpss-dvmsg { background-color: #ffffe1; border: 1px solid #a0a0a0; padding: 4px 6px; }
+.bpss-dvmsg label { color: #262626; font-size: 9pt; }
+.bpss-dvlist row { min-height: 20px; padding: 0; }
+.bpss-dvlist row label { font-size: 9pt; }
+.bpss-msgbar button.flat { border: none; background: transparent; box-shadow: none; padding: 0 6px; }

@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): Find and Replace, Go To Special.
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): Find and Replace, Go To Special.
 import os
 import sys
 import time
@@ -112,7 +112,7 @@ d.hide()
 
 # ---- Go To Special
 g.select_cell(0, 0)
-from folio_sheets import find_ui  # noqa: E402
+from bpss_sheet import find_ui  # noqa: E402
 out = find_ui.goto_special(win, "formulas")
 check("Formulas", out == [(3, 0, 3, 0), (5, 1, 5, 1)], out)
 g.select_cell(0, 0)

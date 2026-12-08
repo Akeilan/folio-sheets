@@ -2,7 +2,7 @@
 
     python3 tests/diff_formulas.py OLD_DIR NEW_DIR [BLANK.xlsx]
 
-Each directory holds a folio_sheets_core.so. Prints the formulas whose results differ.
+Each directory holds a bpss_sheet_core.so. Prints the formulas whose results differ.
 """
 import importlib.util
 import math
@@ -95,7 +95,7 @@ def formulas():
 
 
 def load(d):
-    spec = importlib.util.spec_from_file_location("folio_sheets_core", d + "/folio_sheets_core.so")
+    spec = importlib.util.spec_from_file_location("bpss_sheet_core", d + "/bpss_sheet_core.so")
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     return m

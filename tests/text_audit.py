@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): Text to Columns and the Text Import Wizard —
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): Text to Columns and the Text Import Wizard —
 # the parsing, the wizard's three steps, column formats, destination, and files.
 import os
 import sys
@@ -46,7 +46,7 @@ def fake_run(d):
 Gtk.Dialog.run = fake_run
 Gtk.MessageDialog.run = fake_run
 
-from folio_sheets import text_ui as T  # noqa: E402
+from bpss_sheet import text_ui as T  # noqa: E402
 
 # ---- parsing
 check("quoted fields keep their commas", T.split_delimited('a,"b, c",d', ",") == ["a", "b, c", "d"])

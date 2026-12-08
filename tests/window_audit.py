@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): View > Window — New Window on the same
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): View > Window — New Window on the same
 # workbook, Arrange All, View Side by Side with Synchronous Scrolling, Hide and Unhide.
 import os
 import sys
@@ -46,7 +46,7 @@ def fake_run(d):
 Gtk.Dialog.run = fake_run
 Gtk.MessageDialog.run = fake_run
 
-from folio_sheets import windows_ui  # noqa: E402
+from bpss_sheet import windows_ui  # noqa: E402
 
 w1 = win
 w1.unmaximize()

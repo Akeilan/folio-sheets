@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): the Backlog 6 items (Sheet).
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): the Backlog 6 items (Sheet).
 # Passwords to open, region, files, shortcuts and editing behaviour fixed in Backlog 6.
 import os
 import sys
@@ -60,7 +60,7 @@ b = win.book
 TMP = tempfile.mkdtemp()
 import io
 import zipfile
-from folio_sheets import encryption
+from bpss_sheet import encryption
 
 
 def say_stub():
@@ -157,7 +157,7 @@ check("S6-30: an empty password removes it; the file saves as a plain workbook",
 
 # the older Standard encryption (Excel 2007), written straight from the specification
 # this file's folder, wherever the audit is run from
-HERE = os.path.dirname(os.path.abspath(os.environ.get("FOLIO_TEST_SCRIPT") or "tests/backlog6_audit.py"))
+HERE = os.path.dirname(os.path.abspath(os.environ.get("BPSS_TEST_SCRIPT") or "tests/backlog6_audit.py"))
 sys.path.insert(0, HERE)
 from standard_enc import standard
 theirs = os.path.join(TMP, "standard.xlsx")
@@ -205,7 +205,7 @@ win.load(up)
 pump(0.1)
 check("S6-28: a UTF-16 (Unicode Text) file opens as text", win.book.display(0, 1, 0) == "Żółw" and win.book.display(0, 1, 1) == "1",
       (win.book.display(0, 1, 0), win.book.display(0, 1, 1)))
-from folio_sheets.text_ui import detect_encoding
+from bpss_sheet.text_ui import detect_encoding
 check("S6-28: encodings are recognised (UTF-8, BOM, UTF-16 without a mark, Windows-1252)",
       detect_encoding("é".encode()) == "utf-8-sig" and detect_encoding(b"\xef\xbb\xbfx") == "utf-8-sig"
       and detect_encoding("ab,cd\r\n".encode("utf-16-le")) == "utf-16-le" and detect_encoding("é".encode("cp1252")) == "cp1252")
@@ -263,8 +263,8 @@ pump(0.2)
 check("S6-29: File > Open of a template edits the template itself", w3.path == os.path.abspath(tp), w3.path)
 
 # ------------------------------------------------------------------ S6-32 region
-from folio_sheets import regional
-from folio_sheets.core import _c
+from bpss_sheet import regional
+from bpss_sheet.core import _c
 NL = {"decimal": ",", "group": ".", "date_order": "DMY", "short_date": "d-m-yyyy",
       "currency": "\u20ac", "currency_before": True, "currency_space": True}
 US = regional.current()
@@ -286,7 +286,7 @@ check("S6-32: NL: \u20ac 12,50 is currency", b.value(0, 3, 0) == 12.5 and b.disp
 check("S6-32: NL: a formula result shows a decimal comma; the formula stays as typed", b.display(0, 4, 0) == "3" and b.input(0, 4, 0) == "=A1*2",
       (b.display(0, 4, 0), b.input(0, 4, 0)))
 check("S6-32: NL: the cell's edit text uses the decimal comma", b.input(0, 0, 0) == "1,5", b.input(0, 0, 0))
-cur = dict(regional.refresh_presets() or __import__("folio_sheets.ribbon_defs", fromlist=["x"]).NUMBER_FORMATS)["Currency"]
+cur = dict(regional.refresh_presets() or __import__("bpss_sheet.ribbon_defs", fromlist=["x"]).NUMBER_FORMATS)["Currency"]
 b.set_number_format(0, [(1, 0, 1, 0)], cur)
 check("S6-32: NL: the ribbon's Currency format is in euros", b.display(0, 1, 0).replace("\xa0", " ") == "\u20ac 1.234,50", b.display(0, 1, 0))
 c3 = os.path.join(TMP, "nl.csv")
@@ -310,17 +310,17 @@ try:
 except Exception:
     _have_nl = False
 if _have_nl:
-    det = regional.detect({"FOLIO_SHEET_REGION": "nl_NL.UTF-8"})
+    det = regional.detect({"BPSS_SHEET_REGION": "nl_NL.UTF-8"})
     check("S6-32: the Dutch system region is read as Excel reads it",
           det["decimal"] == "," and det["group"] == "." and det["date_order"] == "DMY" and det["currency"] == "\u20ac", det)
     regional.detect({})
 else:
     print("NOTE nl_NL locale not generated here; detection check skipped")
-regional.apply(regional.detect({"FOLIO_SHEET_REGION": "default"}))
+regional.apply(regional.detect({"BPSS_SHEET_REGION": "default"}))
 
 # ------------------------------------------------------------------ S6-33 drawing cell formats
 import cairo
-from folio_sheets.core import Book as _Book
+from bpss_sheet.core import Book as _Book
 _d = _Book.open(os.path.join(HERE, "data/drawing_s633.xlsx"))
 _png = os.path.join(TMP, "s633.png")
 _d.render_png(0, _png, {"width": 520, "height": 420, "zoom": 1.0})
@@ -706,7 +706,7 @@ key(Gdk.KEY_Return)
 check("S6-15: typing on replaces the suggestion", b.input(0, 93, 0) == "ax", b.input(0, 93, 0))
 
 # S6-23 pasted text with quotes
-from folio_sheets import clip_ui
+from bpss_sheet import clip_ui
 check("S6-23: a quoted field loses its quotes", clip_ui.split_text('a\t"q,r"\r\n"x\ty"\tz') == [["a", "q,r"], ["x\ty", "z"]],
       clip_ui.split_text('a\t"q,r"\r\n"x\ty"\tz'))
 
@@ -801,7 +801,7 @@ if ts:
 
 # S6-35 no tag warnings while typing a formula
 import io as _io
-from folio_sheets import formula_edit
+from bpss_sheet import formula_edit
 _buf = win.grid.editor.get_buffer()
 fa = win.assist
 fa._tags_for = set()
@@ -811,7 +811,7 @@ fa._ensure_tags(_buf)
 check("S6-35: the reference colours are added to a text buffer once", _buf.get_tag_table().get_size() >= 1 and _buf.get_tag_table().lookup("ref0") is not None)
 
 # S6-06 AutoRecover
-from folio_sheets import autorecover
+from bpss_sheet import autorecover
 os.environ["XDG_DATA_HOME"] = os.path.join(TMP, "data")
 win.new_book()
 pump(0.1)
@@ -854,12 +854,12 @@ except Exception as e:
 if pv is not None or b.pivot_at(0, 1, 4) is not None:
     cell = next(((r, c) for r in range(0, 6) for c in range(4, 7) if b.pivot_role(0, r, c) and b.pivot_role(0, r, c)[0] == "data"), None)
     f = b.getpivotdata_formula(0, *cell) if cell else None
-    check("S6-24: a PivotTable value gives its GETPIVOTDATA formula", f and f.startswith('=GETPIVOTDATA("Sum of Sales",$E$') and '"Region","East"' in f, f)
+    check("S6-24: a Pivot Table value gives its GETPIVOTDATA formula", f and f.startswith('=GETPIVOTDATA("Sum of Sales",$E$') and '"Region","East"' in f, f)
     if f:
         b.set_input(0, 10, 0, f)
         check("S6-24: and that formula returns the value", b.display(0, 10, 0) == "15", (f, b.display(0, 10, 0)))
 else:
-    print("NOTE no PivotTable API for the GETPIVOTDATA check")
+    print("NOTE no Pivot Table API for the GETPIVOTDATA check")
 
 # ------------------------------------------------------------------ chart sheets: Move Chart, printing, greying
 win.new_book()
@@ -897,7 +897,7 @@ check("chart sheets: cell commands are greyed out, chart commands are not",
       (_bold and _bold.get_sensitive(), _fmt and _fmt.get_sensitive()))
 import cairo as _c2
 _pdf = os.path.join(TMP, "chartsheet.pdf")
-from folio_sheets import print_ui
+from bpss_sheet import print_ui
 _n = print_ui.write_pdf(win, _pdf)
 ps = b.page_setup(cs)
 check("chart sheets: print as one landscape page", _n == 1 and ps["landscape"] and os.path.getsize(_pdf) > 1000, (_n, ps.get("landscape")))
@@ -940,7 +940,7 @@ def _fc(d):
 
 
 _real_fc = None
-from folio_sheets import format_cells as _fcm
+from bpss_sheet import format_cells as _fcm
 _orig_run = _fcm.FormatCells.run_dialog
 _fcm.FormatCells.run_dialog = lambda self: {"font": {"italic": True, "color": 0xC00000}}
 win.run("format-cells")

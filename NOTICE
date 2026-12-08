@@ -1,0 +1,25 @@
+Spreadsheet (bpss-sheet), part of the Basic Productivity Software Suite
+Copyright (c) 2026 BPSS contributors. MIT License; see LICENSE.
+
+Third-party material shipped in the package
+-------------------------------------------
+- Map chart boundaries: Natural Earth 1:50m, public domain, as packaged by Debian's
+  r-cran-rnaturalearthdata (CC0). Compiled into the engine from engine/data/maps.txt.
+- The ribbon, File view and toolbar icons are original artwork (tools/make_ribbon_icons.py,
+  tools/make_formula_icons.py). If LibreOffice's Colibre icon theme is installed (MPL 2.0 /
+  CC BY-SA 4.0) it is used only as a fallback; it is not shipped.
+
+Rust crates compiled into the engine (bpss_sheet_core.so)
+---------------------------------------------------------
+About 45 crates from crates.io under MIT, Apache-2.0 (one with the LLVM exception) and
+Unicode-3.0, among them pyo3 (MIT or Apache-2.0). `cargo deny --all-features check licenses`
+in engine/ checks them against deny.toml.
+
+Used at run time, installed by the system (not shipped)
+-------------------------------------------------------
+- Python 3, GTK 3, Pango, cairo, Poppler, librsvg (system libraries).
+- PyGObject (LGPL-2.1+), pycairo (LGPL-2.1 / MPL-1.1), cryptography (Apache-2.0 / BSD).
+- Recommended: pyodbc (MIT), unixODBC (LGPL-2.1+), Hunspell (MPL-1.1 / GPL-2.0+ / LGPL-2.1+)
+  and its dictionaries.
+- Liberation, Carlito and Caladea fonts (SIL OFL 1.1), metric-compatible stand-ins for the
+  common office fonts.

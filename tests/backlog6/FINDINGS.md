@@ -1,4 +1,4 @@
-# Backlog 6 — Folio Sheet 0.22.0 (master 48e3248) — findings so far
+# Backlog 6 — Spreadsheet 0.22.0 (master 48e3248) — findings so far
 Probes in /home/claude/b6 (copied to /srv/jammy/tmp/b6). Engine built to /srv/jammy/tmp/fs.
 
 ## Confirmed
@@ -53,7 +53,7 @@ HARNESS NOTE: xdotool type needs "--" before text starting with "-" (fixed in ui
 36. Cutting a cell to another sheet (Ctrl+X, other sheet, Ctrl+V): formulas that used the cell keep pointing at the old, now empty, cell (Excel: =Two!E5+1). Same-sheet cut is fine.
 37. Ctrl+Shift+Enter over a selection writes the formula separately into every cell (#SPILL!, #SPILL!, 2) instead of one array formula; and part of what should be an array can be overwritten. Engine has set_array_formula.
 38. low: engine accepts column width 300 and row height 500 (Excel caps at 255 and 409) -- check the dialogs.
-39. env: chrome_audit "ribbon body is 96 px" fails (108) where none of "Segoe UI","Noto Sans","Open Sans","Ubuntu" is installed (falls to DejaVu Sans) -- the bare jammy root; backlog4 S3-17 fails where no other Folio app is installed. Both will fail Sheet's own gate in this container.
+39. env: chrome_audit "ribbon body is 96 px" fails (108) where none of "Segoe UI","Noto Sans","Open Sans","Ubuntu" is installed (falls to DejaVu Sans) -- the bare jammy root; backlog4 S3-17 fails where no other suite app is installed. Both will fail Sheet's own gate in this container.
 40. low: TEXT(-1,"h:mm") and TEXT(2958466,"m/d/yyyy") give "" (Excel #VALUE!); BESSELY(2.5,1) is right to 8 digits only. formulas2.py: 508 checked against Excel's documented examples, nothing else wrong.
 41. CSV is written as UTF-8 with no BOM: Excel opens it as ANSI and shows accented letters wrong; Excel's own "CSV UTF-8" writes a BOM. [low/decide]
 42. Regional settings are not used anywhere: dates are always m/d/yyyy, currency $, decimal point "." (Excel follows the system region). [decide -- Product Owner is in NL]

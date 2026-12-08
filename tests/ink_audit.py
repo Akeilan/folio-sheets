@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): SH-26 the Draw tab — pen, pencil and highlighter
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): SH-26 the Draw tab — pen, pencil and highlighter
 # ink over the sheet, the eraser, Lasso Select; kept in the file as Office ink.
 import os
 import sys
@@ -29,7 +29,7 @@ def pump(t=0.05):
         time.sleep(0.005)
 
 
-from folio_sheets.core import Book  # noqa: E402
+from bpss_sheet.core import Book  # noqa: E402
 
 INFO = []
 win.dialogs.info = lambda text, title="": INFO.append((title, text))

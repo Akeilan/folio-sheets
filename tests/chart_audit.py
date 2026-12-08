@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): inserting, moving, sizing, changing,
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): inserting, moving, sizing, changing,
 # deleting and saving charts, through the ribbon commands, the dialogs and the mouse.
 import os
 import sys
@@ -238,7 +238,7 @@ check("undo brings it back", len(b.objects(S)) == 2)
 # ---- save and open again
 path = "/tmp/chart_audit.xlsx"
 win.save_to(path)
-from folio_sheets import core
+from bpss_sheet import core
 b2 = core.Book.open(path)
 check("saved charts open again", [o["kind"] for o in b2.objects(0)] == ["chart", "chart"])
 check("their settings were saved", b2.chart_spec(0, 0)["title"] == "Sales by region" and b2.chart_spec(0, 1)["kind"] == "combo",
@@ -249,7 +249,7 @@ rr = b.objects(S)[1]["rect"]
 b.set_object_rect(S, 1, rr[0] + 520, 20.0, rr[2], rr[3])
 g.select_object(0)
 pump(0.2)
-shot = os.environ.get("FOLIO_SHOT", "/tmp/chart_audit.png")
+shot = os.environ.get("BPSS_SHOT", "/tmp/chart_audit.png")
 b.render_png(S, shot, g.params({"width": 1400.0, "height": 800.0}))
 
 print("ERRORS IN CALLBACKS: %d" % len(ERRORS))

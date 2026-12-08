@@ -44,9 +44,9 @@ key("ctrl+z"); ck("undo of the merge brings the values back", (V(0, 1), V(1, 1),
 fresh(); rows = [("Name", "Score"), ("pear", "7"), ("apple", "12"), ("fig", "3")]
 for r, row in enumerate(rows):
     for c, v in enumerate(row): b.set_input(S, r, c, v)
-g.refresh(); at(2, 1); win.run("sort-desc" if "sort-desc" in __import__("folio_sheets.commands", fromlist=["x"]).LABELS else "sort-za"); pump(0.2)
+g.refresh(); at(2, 1); win.run("sort-desc" if "sort-desc" in __import__("bpss_sheet.commands", fromlist=["x"]).LABELS else "sort-za"); pump(0.2)
 ck("Sort Z-A on a column sorts the block by it and leaves the header", [D(r, 0) for r in range(4)], ["Name", "apple", "pear", "fig"])
-at(1, 0); win.run("sort-asc" if "sort-asc" in __import__("folio_sheets.commands", fromlist=["x"]).LABELS else "sort-az"); pump(0.2); ck("Sort A-Z on the name column", [D(r, 0) for r in range(4)], ["Name", "apple", "fig", "pear"])
+at(1, 0); win.run("sort-asc" if "sort-asc" in __import__("bpss_sheet.commands", fromlist=["x"]).LABELS else "sort-az"); pump(0.2); ck("Sort A-Z on the name column", [D(r, 0) for r in range(4)], ["Name", "apple", "fig", "pear"])
 # --- filter and what works on visible rows only
 at(0, 0); win.run("filter"); pump(0.2); info("autofilter", b.autofilter(S)); b.filter_column(S, 0, {"values": ["apple", "pear"], "blank": False}); g.refresh(); pump(0.1)
 ck("filtered row is hidden", b.row_hidden(S, 2), True); b.set_input(S, 6, 1, "=SUBTOTAL(9,B2:B4)"); b.set_input(S, 7, 1, "=SUM(B2:B4)"); ck("SUBTOTAL skips filtered rows, SUM does not", (V(6, 1), V(7, 1)), (19.0, 22.0))

@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): Format as Table, the Table Design tab,
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): Format as Table, the Table Design tab,
 # structured references, the total row, filters in a table, and the file.
 import os
 import sys
@@ -62,7 +62,7 @@ g.sel.active = (2, 1)
 
 
 # the gallery builds
-from folio_sheets import table_ui
+from bpss_sheet import table_ui
 pop = table_ui.gallery(win, lambda n: None)
 check("the style gallery has 60 styles", len(pop.buttons) == 60, len(pop.buttons))
 
@@ -141,7 +141,7 @@ check("renaming a header follows into formulas", b.input(S, 10, 0) == "=SUM(Sale
 # saved and opened again
 path = "/tmp/table_audit.xlsx"
 win.save_to(path)
-from folio_sheets import core
+from bpss_sheet import core
 b2 = core.Book.open(path)
 t2 = b2.tables(0)
 check("the table is saved", len(t2) == 1 and t2[0]["name"] == "Sales" and t2[0]["totals"] and t2[0]["style"] == "TableStyleLight9", t2)
@@ -157,7 +157,7 @@ win.run("undo")
 check("undo brings the table back", len(b.tables(S)) == 1)
 
 pump(0.1)
-shot = os.environ.get("FOLIO_SHOT", "/tmp/table_audit.png")
+shot = os.environ.get("BPSS_SHOT", "/tmp/table_audit.png")
 b.render_png(S, shot, g.params({"width": 700.0, "height": 300.0}))
 
 print("ERRORS IN CALLBACKS: %d" % len(ERRORS))

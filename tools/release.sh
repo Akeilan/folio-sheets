@@ -1,9 +1,9 @@
 #!/bin/bash
-# Folio Sheet release checks: the Rust engine's tests, every audit and the command walk from source
+# Spreadsheet release checks: the Rust engine's tests, every audit and the command walk from source
 # on 22.04, the .deb, then the installed package on 22.04, 22.04 without the extras and 24.04, with
 # a Wayland pass on 24.04.   XD=<X display> tools/release.sh
 set -u
-R=/home/claude/folio-sheets
+R=/home/claude/bpss-sheet
 XD=${XD:-98}
 V=$(sed -n 's/^Version: //p' $R/packaging/DEBIAN/control)
 /home/claude/mounts.sh >/dev/null 2>&1
@@ -19,9 +19,9 @@ if [ -z "${INSTALLED_ONLY:-}" ]; then
   chroot /srv/jammy bash -c "cd /tmp/fs && DISPLAY=:$XD bash tests/run_all.sh 2>&1 | grep -vE 'dbind|^$'"
 fi
 echo "== deb"
-sh $R/build-deb.sh /home/claude/out && ls -la /home/claude/out/folio-sheet_${V}_amd64.deb
+sh $R/build-deb.sh /home/claude/out && ls -la /home/claude/out/bpss-sheet_${V}_amd64.deb
 echo "== X4-05: against the app it replaces"
-bash /home/claude/folio-suite/tools/compare-release.sh folio-sheet /home/claude/folio-sheets /home/claude/out/folio-sheet_${V}_amd64.deb || \
+OLD_SRC=${OLD_SRC:-/home/claude/bpss-tools/old-sheet} bash /home/claude/bpss-suite/tools/compare-release.sh bpss-sheet /home/claude/bpss-sheet /home/claude/out/bpss-sheet_${V}_amd64.deb ${PREV:-/home/claude/suite-debs/folio-sheet_0.24.0_amd64.deb} || \
   echo "X4-05 FAILED: this candidate shows less than the app it replaces"
 echo "== installed"
 bash $R/tools/release_installed.sh $V $XD

@@ -1,6 +1,6 @@
 exec(open("/tmp/b6/uiharn.py").read())
 import subprocess
-from folio_sheets import print_ui
+from bpss_sheet import print_ui
 def pdf(name, sheets=None):
     p = "/tmp/b6/%s.pdf" % name
     try: print_ui.write_pdf(win, p, sheets)

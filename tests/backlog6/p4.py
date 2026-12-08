@@ -1,6 +1,6 @@
 import sys
 sys.path.insert(0, sys.argv[1])
-import folio_sheets_core as core
+import bpss_sheet_core as core
 b = core.Book.open(sys.argv[2])
 b.insert_sheet(1, "Sheet2"); b.insert_sheet(2, "Sheet3"); b.insert_sheet(3, "My Sheet")
 for s in range(4): b.set_input(s, 0, 0, str(s + 1)); b.set_input(s, 1, 0, str(10 * (s + 1)))

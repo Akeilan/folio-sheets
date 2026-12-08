@@ -1,4 +1,4 @@
-# Run inside Folio Sheet (FOLIO_TEST_SCRIPT): SH-21 sparklines — Insert › Sparklines, drawing in
+# Run inside Spreadsheet (BPSS_TEST_SCRIPT): SH-21 sparklines — Insert › Sparklines, drawing in
 # cells, the Sparkline tab (type, show points, colours, group, clear), undo, saving.
 import os
 import sys
@@ -28,8 +28,8 @@ def pump(t=0.05):
         time.sleep(0.005)
 
 
-from folio_sheets.core import Book  # noqa: E402
-from folio_sheets import equation_ui as E  # noqa: E402
+from bpss_sheet.core import Book  # noqa: E402
+from bpss_sheet import equation_ui as E  # noqa: E402
 
 INFO = []
 win.dialogs.info = lambda text, title="": INFO.append((title, text))
